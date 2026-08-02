@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Same-Day Appliance Repair | Licensed &amp; Insured | Call Now</title>
+<meta name="description" content="Fast, same-day appliance repair for refrigerators, washers, dryers, ovens & dishwashers. Licensed, insured & guaranteed. Call now for a free quote — most repairs done in one visit.">
+
+<!-- ============================================================
+     QUICK EDIT GUIDE — change these 4 things for a live launch:
+       1. PHONE: Find & replace 5551234567  (the raw tel: number)
+       2. PHONE display: Find & replace (555) 123-4567
+       3. BUSINESS NAME: Find & replace  ProFix Appliance Repair
+       4. SERVICE AREA / CITY: Find & replace  Your City
+     Optional: swap the ★ review counts and the license # in the footer.
+     ============================================================ -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --navy:#0e2a47;
+  --navy2:#14375c;
+  --orange:#f26522;
+  --orange-d:#d8480e;
+  --green:#1a9d5a;
+  --ink:#1a2230;
+  --ink2:#4d5a6e;
+  --ink3:#8a96a8;
+  --bg:#f4f7fb;
+  --surface:#ffffff;
+  --border:#e2e8f2;
+  --gold:#ffb400;
+  --shadow:0 2px 16px rgba(14,42,71,.08);
+  --shadow-lg:0 12px 44px rgba(14,42,71,.16);
+  --r:14px;
+  --ff:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--ff);line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,svg{display:block;max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{position:relative}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--ff);font-weight:800;
+  border:none;border-radius:999px;cursor:pointer;text-align:center;transition:transform .12s ease,box-shadow .2s ease,background .2s ease;line-height:1.1}
+.btn-call{background:linear-gradient(180deg,#ff7a37,var(--orange));color:#fff;font-size:19px;padding:17px 30px;
+  box-shadow:0 8px 24px rgba(242,101,34,.4)}
+.btn-call:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(242,101,34,.5)}
+.btn-call:active{transform:translateY(0)}
+.btn-lg{font-size:21px;padding:20px 38px}
+.btn svg{width:22px;height:22px;flex-shrink:0}
+.btn-ghost{background:#fff;color:var(--navy);border:2px solid var(--border);font-size:17px;padding:15px 28px;font-weight:700}
+.btn-ghost:hover{border-color:var(--orange);color:var(--orange)}
+@keyframes ring{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(14deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(8deg)}}
+.btn-call svg{animation:ring 2.2s ease-in-out infinite;transform-origin:center}
+
+/* ── STICKY TOP BAR ── */
+.topbar{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);box-shadow:0 1px 12px rgba(14,42,71,.05)}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;height:66px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;color:var(--navy);letter-spacing:-.02em}
+.brand .logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--navy),var(--navy2));
+  display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.brand .logo svg{width:22px;height:22px}
+.brand small{display:block;font-size:11px;font-weight:600;color:var(--green);letter-spacing:.02em;margin-top:-2px}
+.top-call{display:flex;align-items:center;gap:14px}
+.top-hours{text-align:right;line-height:1.2}
+.top-hours b{font-size:15px;color:var(--navy);font-weight:800}
+.top-hours span{font-size:12px;color:var(--green);font-weight:700;display:flex;align-items:center;gap:5px;justify-content:flex-end}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(26,157,90,.5);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(26,157,90,.5)}70%{box-shadow:0 0 0 8px rgba(26,157,90,0)}100%{box-shadow:0 0 0 0 rgba(26,157,90,0)}}
+.top-phone{font-size:20px;font-weight:800;color:var(--navy);white-space:nowrap;display:none}
+.btn-top{padding:12px 22px;font-size:16px}
+
+/* ── HERO ── */
+.hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 55%,#0a2138 100%);color:#fff;
+  padding:52px 0 60px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;top:-120px;right:-120px;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(242,101,34,.22),transparent 70%)}
+.hero::after{content:"";position:absolute;bottom:-160px;left:-100px;width:380px;height:380px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,180,0,.1),transparent 70%)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;position:relative;z-index:2}
+.badge-row{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:22px}
+.pill{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
+  padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700;color:#e8f0fa}
+.pill svg{width:15px;height:15px;color:var(--gold)}
+.hero h1{font-size:52px;line-height:1.05;font-weight:800;letter-spacing:-.03em;margin-bottom:20px}
+.hero h1 .hl{color:var(--orange);position:relative;white-space:nowrap}
+.hero .sub{font-size:19px;color:#cfe0f0;line-height:1.5;margin-bottom:30px;max-width:540px}
+.hero .sub b{color:#fff;font-weight:700}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-bottom:26px}
+.cta-note{font-size:14px;color:#aec6de;display:flex;align-items:center;gap:7px}
+.cta-note svg{width:16px;height:16px;color:var(--green)}
+.trust-strip{display:flex;flex-wrap:wrap;gap:22px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12)}
+.trust-item{display:flex;align-items:center;gap:10px}
+.trust-item svg{width:26px;height:26px;color:var(--gold);flex-shrink:0}
+.trust-item b{display:block;font-size:15px;font-weight:800;color:#fff;line-height:1.1}
+.trust-item span{font-size:12.5px;color:#a9c2da}
+
+/* hero card */
+.hero-card{background:#fff;border-radius:18px;padding:26px;box-shadow:var(--shadow-lg);color:var(--ink)}
+.hero-card .stars{color:var(--gold);font-size:19px;letter-spacing:2px}
+.hc-rating{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--border);margin-bottom:16px}
+.hc-rating .num{font-size:34px;font-weight:800;color:var(--navy);line-height:1}
+.hc-rating small{color:var(--ink2);font-size:13px;font-weight:600}
+.hc-review{font-size:14.5px;color:var(--ink2);line-height:1.5;margin-bottom:14px}
+.hc-review b{color:var(--ink)}
+.hc-author{display:flex;align-items:center;gap:11px}
+.hc-av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--gold));
+  display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:16px}
+.hc-author b{font-size:14px;display:block}
+.hc-author span{font-size:12px;color:var(--ink3);display:flex;align-items:center;gap:4px}
+
+/* ── LOGOS / BRANDS ── */
+.brands{background:var(--surface);border-bottom:1px solid var(--border);padding:22px 0}
+.brands-in{display:flex;align-items:center;gap:26px;flex-wrap:wrap;justify-content:center}
+.brands span{font-size:13px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.08em}
+.brand-list{display:flex;gap:30px;flex-wrap:wrap;justify-content:center}
+.brand-list b{font-size:18px;font-weight:800;color:var(--ink2);opacity:.62;letter-spacing:-.01em}
+
+/* ── SECTION HEADERS ── */
+.sec{padding:72px 0}
+.sec-head{text-align:center;max-width:680px;margin:0 auto 46px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--orange);
+  text-transform:uppercase;letter-spacing:.09em;margin-bottom:14px}
+.eyebrow::before,.eyebrow::after{content:"";width:24px;height:2px;background:var(--orange);opacity:.4;border-radius:2px}
+.sec h2{font-size:38px;font-weight:800;letter-spacing:-.025em;line-height:1.1;color:var(--navy)}
+.sec .lede{font-size:18px;color:var(--ink2);margin-top:14px}
+
+/* ── SERVICES ── */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.svc{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:26px 24px;
+  transition:transform .18s,box-shadow .18s,border-color .18s}
+.svc:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:#cddaeb}
+.svc-ic{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,#fff2ea,#ffe3d1);
+  display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.svc-ic svg{width:30px;height:30px;color:var(--orange-d)}
+.svc h3{font-size:19px;font-weight:800;color:var(--navy);margin-bottom:7px}
+.svc p{font-size:14.5px;color:var(--ink2);line-height:1.5}
+.svc ul{list-style:none;margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+.svc li{font-size:12px;font-weight:600;color:var(--ink2);background:var(--bg);border:1px solid var(--border);
+  padding:4px 10px;border-radius:999px}
+
+/* ── WHY / BENEFITS ── */
+.why{background:var(--navy);color:#fff}
+.why .sec h2,.why .eyebrow{color:#fff}
+.why .eyebrow{color:var(--gold)}
+.why .eyebrow::before,.why .eyebrow::after{background:var(--gold)}
+.why .lede{color:#bcd2e8}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.why-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--r);padding:26px 22px;text-align:center}
+.why-ic{width:60px;height:60px;border-radius:50%;background:rgba(242,101,34,.16);display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+.why-ic svg{width:30px;height:30px;color:var(--orange)}
+.why-card h3{font-size:17px;font-weight:800;margin-bottom:8px}
+.why-card p{font-size:14px;color:#b9cee4;line-height:1.5}
+
+/* ── HOW IT WORKS ── */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;position:relative}
+.step{text-align:center;position:relative;background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r);padding:34px 24px 30px}
+.step-n{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--orange-d));
+  color:#fff;font-size:23px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;
+  box-shadow:0 8px 20px rgba(242,101,34,.32)}
+.step h3{font-size:19px;font-weight:800;color:var(--navy);margin-bottom:9px}
+.step p{font-size:15px;color:var(--ink2)}
+
+/* ── GUARANTEE BANNER ── */
+.guarantee{background:linear-gradient(135deg,#fff8f3,#fff);border:2px solid #ffdcc4;border-radius:20px;
+  padding:38px;display:grid;grid-template-columns:auto 1fr auto;gap:30px;align-items:center;box-shadow:var(--shadow)}
+.guar-seal{width:112px;height:112px;border-radius:50%;background:linear-gradient(135deg,var(--green),#12894c);
+  color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;flex-shrink:0;
+  box-shadow:0 10px 26px rgba(26,157,90,.32)}
+.guar-seal svg{width:34px;height:34px;margin-bottom:2px}
+.guar-seal b{font-size:14px;font-weight:800;line-height:1}
+.guar-seal span{font-size:10px;opacity:.9;letter-spacing:.03em}
+.guarantee h3{font-size:26px;font-weight:800;color:var(--navy);margin-bottom:8px;letter-spacing:-.02em}
+.guarantee p{font-size:16px;color:var(--ink2);max-width:560px}
+
+/* ── REVIEWS ── */
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rev{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:26px 24px;box-shadow:var(--shadow)}
+.rev .stars{color:var(--gold);font-size:16px;letter-spacing:2px;margin-bottom:12px}
+.rev p{font-size:15px;color:var(--ink);line-height:1.6;margin-bottom:18px}
+.rev-foot{display:flex;align-items:center;gap:12px}
+.rev-av{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:17px}
+.rev-foot b{font-size:14.5px;display:block;color:var(--navy)}
+.rev-foot span{font-size:12.5px;color:var(--ink3);display:flex;align-items:center;gap:5px}
+.rev-foot span svg{width:13px;height:13px;color:var(--green)}
+
+/* ── SERVICE AREA / MID CTA ── */
+.midcta{background:linear-gradient(135deg,var(--orange),var(--orange-d));color:#fff;text-align:center;
+  border-radius:22px;padding:52px 32px;position:relative;overflow:hidden}
+.midcta::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(circle at 20% 20%,rgba(255,255,255,.14),transparent 45%),
+  radial-gradient(circle at 85% 80%,rgba(0,0,0,.1),transparent 40%)}
+.midcta>*{position:relative;z-index:2}
+.midcta h2{font-size:36px;font-weight:800;letter-spacing:-.02em;margin-bottom:12px;color:#fff}
+.midcta p{font-size:18px;color:#fff;opacity:.95;margin-bottom:28px;max-width:600px;margin-left:auto;margin-right:auto}
+.btn-white{background:#fff;color:var(--orange-d);font-size:22px;padding:20px 42px}
+.btn-white:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(0,0,0,.22)}
+.midcta .mnote{margin-top:18px;font-size:14.5px;opacity:.92;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+
+/* ── FAQ ── */
+.faq-wrap{max-width:820px;margin:0 auto}
+.faq{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);margin-bottom:12px;overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:22px 24px;font-size:17px;font-weight:700;color:var(--navy);
+  display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .ic{width:28px;height:28px;border-radius:50%;background:var(--bg);flex-shrink:0;position:relative;transition:.2s}
+.faq summary .ic::before,.faq summary .ic::after{content:"";position:absolute;background:var(--orange);border-radius:2px;
+  top:50%;left:50%;transform:translate(-50%,-50%)}
+.faq summary .ic::before{width:12px;height:2.5px}
+.faq summary .ic::after{width:2.5px;height:12px;transition:.2s}
+.faq[open] summary .ic{background:var(--orange)}
+.faq[open] summary .ic::before,.faq[open] summary .ic::after{background:#fff}
+.faq[open] summary .ic::after{transform:translate(-50%,-50%) rotate(90deg);opacity:0}
+.faq .ans{padding:0 24px 22px;font-size:15.5px;color:var(--ink2);line-height:1.6}
+
+/* ── FINAL CTA ── */
+.final{background:linear-gradient(160deg,var(--navy),#0a2138);color:#fff;text-align:center;padding:80px 0}
+.final h2{font-size:42px;font-weight:800;letter-spacing:-.025em;margin-bottom:16px;line-height:1.1}
+.final .hl{color:var(--orange)}
+.final p{font-size:19px;color:#c6dbf0;max-width:600px;margin:0 auto 32px}
+.final .phone-big{font-size:44px;font-weight:800;color:#fff;display:inline-flex;align-items:center;gap:14px;margin-bottom:8px;letter-spacing:-.02em}
+.final .phone-big svg{width:38px;height:38px;color:var(--orange)}
+.final .fnote{font-size:14.5px;color:#9db8d4;margin-top:22px}
+
+/* ── FOOTER ── */
+footer{background:#081826;color:#8faaca;padding:44px 0 120px;font-size:14px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px;margin-bottom:30px}
+.foot-brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px;color:#fff;margin-bottom:14px}
+.foot-brand .logo{width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,var(--orange),var(--orange-d));display:flex;align-items:center;justify-content:center}
+.foot-brand .logo svg{width:20px;height:20px}
+footer h4{color:#fff;font-size:14px;font-weight:800;margin-bottom:14px;text-transform:uppercase;letter-spacing:.05em}
+footer ul{list-style:none}
+footer li{margin-bottom:9px}
+footer a:hover{color:var(--orange)}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:22px;display:flex;justify-content:space-between;
+  flex-wrap:wrap;gap:12px;font-size:13px;color:#6d88a8}
+.foot-phone{font-size:22px;font-weight:800;color:#fff;display:inline-flex;align-items:center;gap:10px;margin-bottom:12px}
+.foot-phone svg{width:22px;height:22px;color:var(--orange)}
+
+/* ── STICKY MOBILE CALL BAR ── */
+.mobile-bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:200;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-top:1px solid var(--border);box-shadow:0 -4px 20px rgba(14,42,71,.12)}
+.mobile-bar .btn-call{width:100%;font-size:19px;padding:16px}
+.mobile-bar .mb-sub{text-align:center;font-size:11.5px;font-weight:700;color:var(--green);margin-bottom:7px;
+  display:flex;align-items:center;justify-content:center;gap:6px}
+
+/* ── RESPONSIVE ── */
+@media(max-width:920px){
+  .hero-grid{grid-template-columns:1fr;gap:34px}
+  .hero h1{font-size:42px}
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+  .svc-grid,.rev-grid,.steps{grid-template-columns:repeat(2,1fr)}
+  .top-hours{display:none}
+  .guarantee{grid-template-columns:1fr;text-align:center;justify-items:center;gap:20px}
+}
+@media(max-width:640px){
+  .wrap{padding:0 16px}
+  .top-phone{display:none}
+  .btn-top{display:none}
+  .top-call .top-hours{display:none}
+  .topbar-in{height:60px}
+  .brand{font-size:17px}
+  .hero{padding:38px 0 44px}
+  .hero h1{font-size:34px}
+  .hero .sub{font-size:17px}
+  .hero-cta{flex-direction:column;align-items:stretch}
+  .hero-cta .btn{width:100%}
+  .sec{padding:52px 0}
+  .sec h2{font-size:29px}
+  .midcta h2{font-size:27px}
+  .final h2{font-size:30px}
+  .final .phone-big{font-size:33px}
+  .svc-grid,.rev-grid,.steps,.why-grid{grid-template-columns:1fr}
+  .btn-white{font-size:19px;padding:17px 30px}
+  .foot-grid{grid-template-columns:1fr;gap:26px}
+  .mobile-bar{display:block}
+  .guarantee{padding:28px 22px}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ STICKY TOP BAR ══════════ -->
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a href="#" class="brand">
+      <span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
+      <span>ProFix Appliance Repair<small>Same-Day Service Available</small></span>
+    </a>
+    <div class="top-call">
+      <div class="top-hours">
+        <b>Open Now · 7AM–9PM</b>
+        <span><i class="dot"></i>Techs available today</span>
+      </div>
+      <a href="tel:5551234567" class="btn btn-call btn-top">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.53 15.53 0 006.59 6.59l2.2-2.2a1 1 0 011.05-.24 11.36 11.36 0 003.55.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.55 1 1 0 01-.24 1.05l-2.21 2.19z"/></svg>
+        (555) 123-4567
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="badge-row">
+        <span class="pill"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4-6.3-4.6L5.7 21 8 14 2 9.4h7.6z"/></svg>4.9★ from 1,200+ reviews</span>
+        <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Licensed &amp; Insured</span>
+        <span class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Same-Day Service</span>
+      </div>
+      <h1>Broken Appliance? We'll Fix It <span class="hl">Today.</span></h1>
+      <p class="sub">Fast, reliable repair for refrigerators, washers, dryers, ovens &amp; dishwashers in Your City. <b>Most repairs done in a single visit</b> — with upfront pricing and a workmanship guarantee.</p>
+      <div class="hero-cta">
+        <a href="tel:5551234567" class="btn btn-call btn-lg">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.53 15.53 0 006.59 6.59l2.2-2.2a1 1 0 011.05-.24 11.36 11.36 0 003.55.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.55 1 1 0 01-.24 1.05l-2.21 2.19z"/></svg>
+          Call (555) 123-4567
+        </a>
+        <span class="cta-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          Avg. call answered in under 30 seconds
+        </span>
+      </div>
+      <div class="trust-strip">
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          <div><b>Same-Day &amp; Next-Day</b><span>Emergency slots open</span></div>
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <div><b>Upfront Flat Pricing</b><span>No surprise fees</span></div>
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <div><b>90-Day Guarantee</b><span>Parts &amp; labor covered</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="hc-rating">
+        <div class="num">4.9</div>
+        <div>
+          <div class="stars">★★★★★</div>
+          <small>Based on 1,200+ verified reviews</small>
+        </div>
+      </div>
+      <p class="hc-review">"Fridge died on a Saturday morning — called and a tech was at my door by 2pm the <b>same day</b>. Fixed in 40 minutes, fair price. I'll never call anyone else."</p>
+      <div class="hc-author">
+        <div class="hc-av">SM</div>
+        <div>
+          <b>Sarah M.</b>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="#1a9d5a" stroke-width="3" width="12" height="12"><path d="M20 6L9 17l-5-5"/></svg> Verified customer</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ BRANDS ══════════ -->
+<div class="brands">
+  <div class="wrap brands-in">
+    <span>We repair all major brands</span>
+    <div class="brand-list">
+      <b>Samsung</b><b>LG</b><b>Whirlpool</b><b>GE</b><b>Maytag</b><b>Bosch</b><b>KitchenAid</b><b>Frigidaire</b>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ SERVICES ══════════ -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">What We Fix</div>
+      <h2>Expert Repair for Every Appliance</h2>
+      <p class="lede">Factory-trained technicians, fully stocked trucks, and most parts on hand — so we can fix it on the first visit.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc">
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M6 10h12"/><path d="M9 5v2M9 13v3"/></svg></div>
+        <h3>Refrigerators &amp; Freezers</h3>
+        <p>Not cooling, leaking, ice maker down, or running loud? We restore it fast — before your food spoils.</p>
+        <ul><li>Not cooling</li><li>Ice maker</li><li>Leaks</li></ul>
+      </div>
+      <div class="svc">
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="13" r="5"/><path d="M8 6h.01M11 6h.01"/></svg></div>
+        <h3>Washers &amp; Dryers</h3>
+        <p>Won't spin, won't drain, no heat, or shaking the house? We handle every make and model.</p>
+        <ul><li>Won't drain</li><li>No heat</li><li>Noisy</li></ul>
+      </div>
+      <div class="svc">
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><circle cx="7" cy="6" r="1"/><circle cx="11" cy="6" r="1"/></svg></div>
+        <h3>Ovens, Ranges &amp; Stoves</h3>
+        <p>Won't heat, uneven cooking, faulty burners, or error codes? Gas and electric, all repaired safely.</p>
+        <ul><li>Won't heat</li><li>Burners</li><li>Error codes</li></ul>
+      </div>
+      <div class="svc">
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h.01M11 6h.01"/><path d="M7 11c1.5 2 3.5 2 5 0s3.5-2 5 0"/></svg></div>
+        <h3>Dishwashers</h3>
+        <p>Not draining, not cleaning, leaking onto the floor, or won't start? We'll have it running like new.</p>
+        <ul><li>Not draining</li><li>Leaks</li><li>Won't start</li></ul>
+      </div>
+      <div class="svc">
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h6"/><circle cx="17" cy="12" r="2"/></svg></div>
+        <h3>Microwaves &amp; More</h3>
+        <p>Built-in microwaves, garbage disposals, and vent hoods — if it's in your kitchen, we can fix it.</p>
+        <ul><li>Microwaves</li><li>Disposals</li><li>Vent hoods</li></ul>
+      </div>
+      <div class="svc">
+        <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></div>
+        <h3>All Major Brands</h3>
+        <p>Samsung, LG, Whirlpool, GE, Bosch, Maytag &amp; more. One call covers every appliance in your home.</p>
+        <ul><li>Any brand</li><li>Any model</li><li>Any age</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ WHY CHOOSE US ══════════ -->
+<section class="why">
+  <div class="sec wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Why Homeowners Call Us First</div>
+      <h2>Repairs Done Right — The First Time</h2>
+      <p class="lede">No runaround, no hidden fees, no waiting a week for a technician.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <h3>Same-Day Service</h3>
+        <p>Call before noon and we'll usually be there the same day. Fast when you need it most.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+        <h3>Upfront Pricing</h3>
+        <p>You approve the exact price before any work starts. No surprises when the job is done.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Licensed &amp; Insured</h3>
+        <p>Background-checked, factory-trained technicians you can trust in your home.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+        <h3>90-Day Guarantee</h3>
+        <p>Every repair is backed by our parts-and-labor warranty. If it's not right, we make it right.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ HOW IT WORKS ══════════ -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Simple &amp; Fast</div>
+      <h2>Get Your Appliance Fixed in 3 Steps</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-n">1</div>
+        <h3>Call Us</h3>
+        <p>Tell us what's wrong. We'll give you a quote range and book a same-day or next-day visit.</p>
+      </div>
+      <div class="step">
+        <div class="step-n">2</div>
+        <h3>We Diagnose</h3>
+        <p>Our tech arrives on time, pinpoints the issue, and gives you a firm, upfront price to approve.</p>
+      </div>
+      <div class="step">
+        <div class="step-n">3</div>
+        <h3>We Fix It</h3>
+        <p>Most repairs are completed on the spot — and backed by our 90-day guarantee.</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:40px">
+      <a href="tel:5551234567" class="btn btn-call btn-lg">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.53 15.53 0 006.59 6.59l2.2-2.2a1 1 0 011.05-.24 11.36 11.36 0 003.55.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.55 1 1 0 01-.24 1.05l-2.21 2.19z"/></svg>
+        Call (555) 123-4567 Now
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ GUARANTEE ══════════ -->
+<section class="wrap" style="padding-bottom:20px">
+  <div class="guarantee">
+    <div class="guar-seal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l2.4 4.8 5.3.8-3.8 3.7.9 5.3L12 14.9 7.2 16.6l.9-5.3L4.3 7.6l5.3-.8z"/></svg>
+      <b>90-DAY</b><span>GUARANTEE</span>
+    </div>
+    <div>
+      <h3>Our No-Hassle Repair Guarantee</h3>
+      <p>If your appliance isn't fixed right, we come back and make it right — parts and labor covered for 90 days. Plus, your diagnostic fee is <b>waived when you approve the repair.</b></p>
+    </div>
+    <a href="tel:5551234567" class="btn btn-call">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.53 15.53 0 006.59 6.59l2.2-2.2a1 1 0 011.05-.24 11.36 11.36 0 003.55.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.55 1 1 0 01-.24 1.05l-2.21 2.19z"/></svg>
+      Call Now
+    </a>
+  </div>
+</section>
+
+<!-- ══════════ REVIEWS ══════════ -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">★ 4.9 / 5 · 1,200+ Reviews</div>
+      <h2>Neighbors Who Trust Us</h2>
+    </div>
+    <div class="rev-grid">
+      <div class="rev">
+        <div class="stars">★★★★★</div>
+        <p>"Our dryer stopped heating right before a house full of guests. They came out same day, had the part on the truck, and fixed it in under an hour. Lifesavers."</p>
+        <div class="rev-foot">
+          <div class="rev-av" style="background:linear-gradient(135deg,#f26522,#ffb400)">MJ</div>
+          <div><b>Michael J.</b><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Verified customer</span></div>
+        </div>
+      </div>
+      <div class="rev">
+        <div class="stars">★★★★★</div>
+        <p>"Honest and upfront. The tech told me exactly what was wrong and the price before doing anything. No upselling. Dishwasher works perfectly now. Highly recommend."</p>
+        <div class="rev-foot">
+          <div class="rev-av" style="background:linear-gradient(135deg,#1a9d5a,#12894c)">DR</div>
+          <div><b>Diana R.</b><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Verified customer</span></div>
+        </div>
+      </div>
+      <div class="rev">
+        <div class="stars">★★★★★</div>
+        <p>"Called three places — these guys answered on the first ring and were the only ones who could come out that day. Fair price, friendly tech, fridge is cold again."</p>
+        <div class="rev-foot">
+          <div class="rev-av" style="background:linear-gradient(135deg,#0e2a47,#14375c)">TP</div>
+          <div><b>Tom P.</b><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>Verified customer</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ MID CTA / SERVICE AREA ══════════ -->
+<section class="wrap">
+  <div class="midcta">
+    <h2>Don't Wait Days for a Repair</h2>
+    <p>Same-day and next-day appointments are filling up fast. Call now and talk to a real person — we'll get a technician to your door in Your City and surrounding areas.</p>
+    <a href="tel:5551234567" class="btn btn-white">
+      <svg viewBox="0 0 24 24" fill="currentColor" style="width:26px;height:26px"><path d="M6.62 10.79a15.53 15.53 0 006.59 6.59l2.2-2.2a1 1 0 011.05-.24 11.36 11.36 0 003.55.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.55 1 1 0 01-.24 1.05l-2.21 2.19z"/></svg>
+      Call (555) 123-4567
+    </a>
+    <div class="mnote">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:16px;height:16px"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/></svg>
+      Proudly serving Your City &amp; nearby neighborhoods · 7 days a week
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FAQ ══════════ -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Common Questions</div>
+      <h2>Answers Before You Call</h2>
+    </div>
+    <div class="faq-wrap">
+      <details class="faq" open>
+        <summary>How fast can you come out? <span class="ic"></span></summary>
+        <div class="ans">In most cases we offer <b>same-day or next-day service</b>. Call before noon and there's a strong chance we can be at your door today. For urgent issues like a fridge that's warming up, let us know and we'll prioritize your appointment.</div>
+      </details>
+      <details class="faq">
+        <summary>How much does a repair cost? <span class="ic"></span></summary>
+        <div class="ans">Every repair starts with a diagnostic, and you'll get a <b>firm, upfront price before any work begins</b> — no surprises. When you approve the repair, the diagnostic fee is waived. Call us and we'll give you an honest estimate range for your specific issue.</div>
+      </details>
+      <details class="faq">
+        <summary>What brands and appliances do you service? <span class="ic"></span></summary>
+        <div class="ans">We repair all major brands — Samsung, LG, Whirlpool, GE, Maytag, Bosch, KitchenAid, Frigidaire and more — across refrigerators, washers, dryers, ovens, ranges, dishwashers, microwaves and disposals.</div>
+      </details>
+      <details class="faq">
+        <summary>Are you licensed and insured? <span class="ic"></span></summary>
+        <div class="ans">Yes. We're fully <b>licensed and insured</b>, and every technician is background-checked and factory-trained. Your home and your appliance are in safe, professional hands.</div>
+      </details>
+      <details class="faq">
+        <summary>Do you guarantee your work? <span class="ic"></span></summary>
+        <div class="ans">Absolutely. Every repair is backed by our <b>90-day parts-and-labor guarantee</b>. If something isn't right, we'll come back and fix it at no extra charge.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ FINAL CTA ══════════ -->
+<section class="final">
+  <div class="wrap">
+    <h2>Ready to Get It <span class="hl">Fixed Today?</span></h2>
+    <p>Skip the online forms and the waiting. Call now, talk to a real person, and book your same-day repair in under 2 minutes.</p>
+    <div>
+      <a href="tel:5551234567" class="phone-big">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.53 15.53 0 006.59 6.59l2.2-2.2a1 1 0 011.05-.24 11.36 11.36 0 003.55.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.55 1 1 0 01-.24 1.05l-2.21 2.19z"/></svg>
+        (555) 123-4567
+      </a>
+    </div>
+    <div style="margin-top:20px">
+      <a href="tel:5551234567" class="btn btn-call btn-lg">Tap to Call Now</a>
+    </div>
+    <p class="fnote">Open 7 days a week · 7AM–9PM · Same-day &amp; emergency service available</p>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">
+          <span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></span>
+          ProFix Appliance Repair
+        </div>
+        <a href="tel:5551234567" class="foot-phone">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.53 15.53 0 006.59 6.59l2.2-2.2a1 1 0 011.05-.24 11.36 11.36 0 003.55.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.55 1 1 0 01-.24 1.05l-2.21 2.19z"/></svg>
+          (555) 123-4567
+        </a>
+        <p style="max-width:320px">Fast, honest, guaranteed appliance repair serving Your City and surrounding areas. Licensed &amp; insured · License #000000.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Refrigerator Repair</a></li>
+          <li><a href="#">Washer &amp; Dryer Repair</a></li>
+          <li><a href="#">Oven &amp; Range Repair</a></li>
+          <li><a href="#">Dishwasher Repair</a></li>
+          <li><a href="#">Microwave Repair</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <ul>
+          <li>Mon–Fri: 7AM – 9PM</li>
+          <li>Saturday: 8AM – 8PM</li>
+          <li>Sunday: 9AM – 6PM</li>
+          <li style="color:var(--green);font-weight:700;margin-top:6px">Same-day service available</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 ProFix Appliance Repair. All rights reserved.</span>
+      <span>Licensed &amp; Insured · Serving Your City &amp; nearby areas</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════ STICKY MOBILE CALL BAR ══════════ -->
+<div class="mobile-bar">
+  <div class="mb-sub"><i class="dot"></i>Open now · Techs available today</div>
+  <a href="tel:5551234567" class="btn btn-call">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.53 15.53 0 006.59 6.59l2.2-2.2a1 1 0 011.05-.24 11.36 11.36 0 003.55.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.55 1 1 0 01-.24 1.05l-2.21 2.19z"/></svg>
+    Tap to Call (555) 123-4567
+  </a>
+</div>
+
+<!-- ══════════ CLICK-TO-CALL TRACKING HOOK ══════════
+     Fires a dataLayer / gtag event on every phone tap so you can
+     optimize your Google Ads / GA4 for call conversions.            -->
+<script>
+document.addEventListener('click',function(e){
+  var a=e.target.closest('a[href^="tel:"]');
+  if(!a)return;
+  var num=a.getAttribute('href').replace('tel:','');
+  if(window.gtag){gtag('event','click_to_call',{phone_number:num});}
+  if(window.dataLayer){window.dataLayer.push({event:'click_to_call',phone_number:num});}
+});
+</script>
+
+</body>
+</html>
