@@ -1,0 +1,3370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AdsGrader — All-in-One Google Ads Toolkit</title>
+<meta name="description" content="Audit your Google Ads account, scan your landing page, spy on competitors, write RSA-ready copy and build full campaigns — seven AI tools for $29/month. No agency required.">
+<meta name="theme-color" content="#f9f7f4">
+<meta property="og:title" content="AdsGrader — All-in-One Google Ads Toolkit">
+<meta property="og:description" content="Seven AI-powered Google Ads tools for small business owners. Audit, scan, research and build — for $29/month.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Epilogue:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════
+   ADSGRADER — DESIGN SYSTEM
+   Tokens → Base → Primitives → Landing → App → Auth
+═══════════════════════════════════════════════════════════ */
+
+/* ── RESET ── */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+*{-webkit-tap-highlight-color:transparent}
+img,svg,video{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:none;cursor:pointer}
+
+/* ── TOKENS ── */
+:root{
+  /* Surface & ink */
+  --bg:#f9f7f4;
+  --bg2:#f2efea;
+  --bg3:#eae5dd;
+  --ink:#1a1714;
+  --ink2:#514b45;
+  --ink3:#8c847d;
+  --ink4:#b3aca4;
+  --surface:#ffffff;
+  --surface2:#fbfaf8;
+  --border:#e7e2da;
+  --border2:#d5cec4;
+  --border3:#c2b9ad;
+
+  /* Brand & status */
+  --accent:#e8440a;
+  --accent2:#ff6b35;
+  --accent-dark:#c23705;
+  --accent-tint:rgba(232,68,10,.07);
+  --accent-tint2:rgba(232,68,10,.14);
+  --green:#12784e;
+  --green-tint:rgba(18,120,78,.09);
+  --amber:#b45309;
+  --amber-tint:rgba(180,83,9,.09);
+  --red:#c0392b;
+  --red-tint:rgba(192,57,43,.08);
+  --blue:#1d4ed8;
+  --blue-tint:rgba(29,78,216,.07);
+  --violet:#6d28d9;
+  --violet-tint:rgba(109,40,217,.07);
+
+  /* Type */
+  --ff-head:'Instrument Serif',Georgia,'Times New Roman',serif;
+  --ff-body:'Epilogue',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --ff-mono:ui-monospace,SFMono-Regular,'SF Mono',Menlo,monospace;
+  --t-xs:12px;
+  --t-sm:13px;
+  --t-base:15px;
+  --t-md:16px;
+  --t-lg:18px;
+  --t-xl:21px;
+
+  /* Space (4px rhythm) */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px;
+  --s6:24px; --s7:32px; --s8:40px; --s9:56px; --s10:80px;
+
+  /* Radius */
+  --r-sm:8px; --r:12px; --r-lg:16px; --r-xl:22px; --r-pill:999px;
+
+  /* Elevation — layered for softness */
+  --sh-1:0 1px 2px rgba(26,23,20,.04),0 1px 3px rgba(26,23,20,.05);
+  --sh-2:0 2px 4px rgba(26,23,20,.04),0 4px 12px rgba(26,23,20,.06);
+  --sh-3:0 4px 8px rgba(26,23,20,.05),0 12px 28px rgba(26,23,20,.09);
+  --sh-4:0 8px 20px rgba(26,23,20,.08),0 24px 60px rgba(26,23,20,.14);
+  --sh-accent:0 2px 6px rgba(232,68,10,.18),0 8px 24px rgba(232,68,10,.22);
+  --sh-accent-hi:0 4px 10px rgba(232,68,10,.24),0 12px 32px rgba(232,68,10,.28);
+
+  /* Motion */
+  --e-out:cubic-bezier(.22,.8,.36,1);
+  --e-in-out:cubic-bezier(.65,0,.35,1);
+  --d-fast:120ms;
+  --d:200ms;
+  --d-slow:340ms;
+
+  /* Focus */
+  --ring:0 0 0 2px var(--bg),0 0 0 4px var(--accent);
+  --ring-inset:0 0 0 3px rgba(232,68,10,.16);
+
+  /* Layout */
+  --container:1160px;
+  --gutter:20px;
+  --topbar-h:60px;
+}
+
+@media(min-width:768px){
+  :root{ --gutter:40px; --topbar-h:64px; }
+}
+
+/* ── BASE ── */
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:var(--ff-body);font-size:var(--t-base);
+  line-height:1.6;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  font-synthesis-weight:none;
+}
+::selection{background:var(--accent-tint2);color:var(--ink)}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px}
+
+/* Consistent, visible keyboard focus — never a mouse-click halo */
+:focus{outline:none}
+:focus-visible{outline:none;box-shadow:var(--ring);border-radius:var(--r-sm)}
+.fi:focus-visible,.fs:focus-visible,.ft:focus-visible,.auth-input:focus-visible{box-shadow:var(--ring-inset)}
+
+/* Screen-reader-only text */
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+/* Skip link */
+.skip-link{
+  position:absolute;top:-100px;left:var(--s4);z-index:9999;
+  background:var(--ink);color:#fff;padding:10px 18px;
+  border-radius:var(--r-sm);font-size:var(--t-sm);font-weight:600;
+}
+.skip-link:focus{top:var(--s4)}
+
+/* Refined scrollbars where the browser allows it */
+@supports(scrollbar-width:thin){
+  .app-scroll,.app-main-area,.rs-body,.app-sidebar{scrollbar-width:thin;scrollbar-color:var(--border2) transparent}
+}
+.app-scroll::-webkit-scrollbar,.app-main-area::-webkit-scrollbar,.rs-body::-webkit-scrollbar,.app-sidebar::-webkit-scrollbar{width:10px;height:10px}
+.app-scroll::-webkit-scrollbar-thumb,.app-main-area::-webkit-scrollbar-thumb,.rs-body::-webkit-scrollbar-thumb,.app-sidebar::-webkit-scrollbar-thumb{background:var(--border2);border-radius:var(--r-pill);border:3px solid transparent;background-clip:content-box}
+.app-scroll::-webkit-scrollbar-thumb:hover,.app-main-area::-webkit-scrollbar-thumb:hover{background:var(--border3);background-clip:content-box}
+
+/* Motion is decoration — honour the OS setting */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    animation-duration:.001ms !important;animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;scroll-behavior:auto !important;
+  }
+}
+
+/* ── VIEWS ── */
+.view{display:none}
+.view.active{display:block}
+
+/* ── SHARED ANIMATIONS ── */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes shimmer{to{background-position:200% 0}}
+@keyframes popIn{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+
+/* ═══════════════════════════════════════════
+   LANDING
+═══════════════════════════════════════════ */
+
+/* ── NAV ── */
+.nav{
+  height:var(--topbar-h);display:flex;align-items:center;justify-content:space-between;
+  gap:var(--s4);padding:0 var(--gutter);
+  background:rgba(249,247,244,.82);
+  backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);
+  border-bottom:1px solid transparent;
+  position:sticky;top:0;z-index:200;
+  transition:border-color var(--d),box-shadow var(--d);
+}
+.nav.scrolled{border-bottom-color:var(--border);box-shadow:var(--sh-1)}
+.nav-inner{
+  width:100%;max-width:var(--container);margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;gap:var(--s4);
+}
+.nav-logo{
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--ff-head);font-size:21px;color:var(--ink);
+  cursor:pointer;flex-shrink:0;letter-spacing:-.2px;
+}
+.logo-mark{
+  width:32px;height:32px;border-radius:9px;
+  background:linear-gradient(145deg,var(--accent2),var(--accent));
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:15px;font-weight:800;
+  font-family:var(--ff-body);flex-shrink:0;
+  box-shadow:0 2px 6px rgba(232,68,10,.28);
+}
+.nav-links{display:none;align-items:center;gap:var(--s2);margin-left:var(--s6);flex:1}
+.nav-link{
+  padding:8px 12px;border-radius:var(--r-sm);
+  font-size:var(--t-sm);font-weight:500;color:var(--ink2);
+  transition:color var(--d),background var(--d);
+}
+.nav-link:hover{color:var(--ink);background:var(--bg2)}
+.nav-actions{display:flex;align-items:center;gap:var(--s2);flex-shrink:0}
+.btn-signin{
+  padding:9px 16px;border-radius:var(--r-sm);font-size:var(--t-sm);font-weight:600;
+  color:var(--ink2);background:transparent;border:1.5px solid var(--border2);
+  font-family:var(--ff-body);transition:all var(--d);white-space:nowrap;
+}
+.btn-signin:hover{border-color:var(--ink3);color:var(--ink);background:var(--surface)}
+.btn-signin:active{transform:translateY(1px)}
+.btn-try{
+  padding:9px 18px;border-radius:var(--r-sm);font-size:var(--t-sm);font-weight:700;
+  color:#fff;background:var(--accent);
+  font-family:var(--ff-body);white-space:nowrap;
+  box-shadow:var(--sh-accent);transition:all var(--d) var(--e-out);
+}
+.btn-try:hover{background:var(--accent2);box-shadow:var(--sh-accent-hi);transform:translateY(-1px)}
+.btn-try:active{transform:translateY(0)}
+
+/* ── HERO ── */
+.hero{padding:var(--s8) var(--gutter) 0;max-width:var(--container);margin:0 auto}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--accent-tint);border:1px solid var(--accent-tint2);
+  border-radius:var(--r-pill);padding:6px 14px;
+  font-size:11px;font-weight:700;color:var(--accent);
+  letter-spacing:.6px;text-transform:uppercase;
+  margin-bottom:var(--s5);
+}
+.hero-title{
+  font-family:var(--ff-head);font-weight:400;
+  font-size:clamp(38px,8.4vw,64px);
+  line-height:1.04;color:var(--ink);
+  margin-bottom:var(--s5);letter-spacing:-1px;
+  text-wrap:balance;
+}
+.hero-title em{font-style:italic;color:var(--accent)}
+.hero-body{
+  font-size:var(--t-md);color:var(--ink2);line-height:1.68;
+  font-weight:300;margin-bottom:var(--s6);max-width:52ch;
+}
+.hero-ctas{display:flex;flex-direction:column;gap:10px;margin-bottom:var(--s6)}
+.btn-main{
+  display:block;width:100%;
+  padding:16px 28px;border-radius:var(--r);font-size:var(--t-md);font-weight:700;
+  color:#fff;background:var(--accent);
+  font-family:var(--ff-body);text-align:center;
+  box-shadow:var(--sh-accent);transition:all var(--d) var(--e-out);
+}
+.btn-main:hover{background:var(--accent2);box-shadow:var(--sh-accent-hi);transform:translateY(-2px)}
+.btn-main:active{transform:translateY(0)}
+.btn-outline{
+  display:block;width:100%;
+  padding:15px 24px;border-radius:var(--r);font-size:var(--t-base);font-weight:600;
+  color:var(--ink2);background:var(--surface);border:1.5px solid var(--border2);
+  font-family:var(--ff-body);text-align:center;transition:all var(--d)
+}
+.btn-outline:hover{border-color:var(--ink3);color:var(--ink);box-shadow:var(--sh-1)}
+.btn-outline:active{transform:translateY(1px)}
+.hero-proof{display:flex;flex-direction:column;gap:9px;padding-bottom:var(--s8)}
+.proof-chip{display:flex;align-items:center;gap:9px;font-size:var(--t-sm);color:var(--ink2)}
+.proof-dot{
+  width:16px;height:16px;border-radius:50%;background:var(--green-tint);
+  color:var(--green);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:9px;font-weight:900;
+}
+.proof-dot::before{content:'✓'}
+
+/* Hero product visual (desktop) */
+.hero-right{display:none}
+.hero-mock{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r-lg);box-shadow:var(--sh-4);
+  overflow:hidden;transform:perspective(1400px) rotateY(-5deg) rotateX(2deg);
+  transition:transform var(--d-slow) var(--e-out);
+}
+.hero-mock:hover{transform:perspective(1400px) rotateY(-2deg) rotateX(1deg) translateY(-4px)}
+.hero-mock-bar{
+  display:flex;align-items:center;gap:7px;
+  padding:12px 16px;border-bottom:1px solid var(--border);background:var(--surface2);
+}
+.hmb-dot{width:9px;height:9px;border-radius:50%;background:var(--border2)}
+.hmb-title{
+  margin-left:var(--s2);font-size:11px;font-weight:600;color:var(--ink3);
+  letter-spacing:.4px;text-transform:uppercase;
+}
+.hero-mock-body{padding:var(--s5)}
+.hm-score{
+  display:flex;align-items:center;gap:var(--s4);
+  background:var(--ink);border-radius:var(--r);padding:var(--s4);margin-bottom:var(--s4);
+}
+.hm-ring{
+  width:64px;height:64px;border-radius:50%;flex-shrink:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:conic-gradient(var(--accent) 0turn .62turn,rgba(255,255,255,.14) .62turn 1turn);
+  position:relative;
+}
+.hm-ring::after{
+  content:'';position:absolute;inset:6px;border-radius:50%;background:var(--ink);
+}
+.hm-ring span{position:relative;z-index:1;font-family:var(--ff-head);font-size:24px;color:#fff;line-height:1}
+.hm-score-txt strong{display:block;font-size:var(--t-base);color:#fff;font-weight:700;margin-bottom:2px}
+.hm-score-txt span{font-size:var(--t-xs);color:rgba(255,255,255,.55);line-height:1.5}
+.hm-row{
+  display:flex;align-items:center;gap:10px;
+  padding:11px 0;border-bottom:1px solid var(--border);font-size:var(--t-sm);color:var(--ink2);
+}
+.hm-row:last-child{border-bottom:none}
+.hm-pill{
+  margin-left:auto;font-size:10px;font-weight:800;letter-spacing:.5px;
+  padding:3px 9px;border-radius:var(--r-pill);text-transform:uppercase;flex-shrink:0;
+}
+.hm-pill.bad{background:var(--red-tint);color:var(--red)}
+.hm-pill.warn{background:var(--amber-tint);color:var(--amber)}
+.hm-pill.good{background:var(--green-tint);color:var(--green)}
+.hero-mock-foot{
+  padding:12px var(--s5);background:var(--surface2);
+  border-top:1px solid var(--border);
+  font-size:var(--t-xs);color:var(--ink3);display:flex;align-items:center;gap:7px;
+}
+
+/* ── TOOL PREVIEW LIST ── */
+.tools-preview{
+  background:var(--surface);
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  padding:var(--s6) var(--gutter);
+}
+.tools-preview-inner{max-width:var(--container);margin:0 auto}
+.tools-preview-label{
+  font-size:11px;font-weight:700;text-transform:uppercase;
+  letter-spacing:2px;color:var(--ink3);margin-bottom:var(--s4);
+}
+.tool-preview-card{
+  display:flex;align-items:center;gap:14px;
+  padding:15px 0;border-bottom:1px solid var(--border);
+}
+.tool-preview-card:last-child{border-bottom:none}
+.tpc-icon{
+  width:44px;height:44px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;flex-shrink:0;
+}
+.tpc-o{background:var(--accent-tint)}
+.tpc-b{background:var(--blue-tint)}
+.tpc-g{background:var(--green-tint)}
+.tpc-p{background:var(--violet-tint)}
+.tpc-info{flex:1;min-width:0}
+.tpc-name{font-size:var(--t-base);font-weight:700;color:var(--ink);margin-bottom:2px}
+.tpc-desc{font-size:var(--t-sm);color:var(--ink3);line-height:1.45}
+.tpc-badge{
+  font-size:10px;font-weight:800;text-transform:uppercase;
+  letter-spacing:.5px;padding:4px 10px;border-radius:var(--r-pill);
+  background:var(--green-tint);color:var(--green);
+  flex-shrink:0;white-space:nowrap;
+}
+.tpc-badge.new{background:var(--accent-tint);color:var(--accent)}
+
+/* ── STATS STRIP ── */
+.stats-strip{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:1px;background:var(--border);
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+}
+.stat-item{background:var(--surface);padding:var(--s5) var(--s4);text-align:center}
+.stat-num{
+  font-family:var(--ff-head);font-size:34px;
+  color:var(--accent);line-height:1;margin-bottom:5px;letter-spacing:-.5px;
+}
+.stat-label{font-size:var(--t-xs);color:var(--ink3);line-height:1.4}
+
+/* ── SECTIONS ── */
+.section{padding:var(--s9) var(--gutter);max-width:var(--container);margin:0 auto}
+.sec-label{
+  font-size:11px;font-weight:700;text-transform:uppercase;
+  letter-spacing:2.5px;color:var(--accent);margin-bottom:var(--s3);
+}
+.sec-title{
+  font-family:var(--ff-head);font-weight:400;
+  font-size:clamp(30px,6.6vw,48px);
+  color:var(--ink);letter-spacing:-.8px;
+  line-height:1.06;margin-bottom:var(--s3);text-wrap:balance;
+}
+.sec-sub{
+  font-size:var(--t-md);color:var(--ink2);line-height:1.68;
+  font-weight:300;margin-bottom:var(--s7);max-width:56ch;
+}
+
+/* ── TOOL DETAIL CARDS ── */
+.tools-grid-desktop{display:grid;gap:var(--s4)}
+.tool-detail-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r-lg);overflow:hidden;
+  box-shadow:var(--sh-1);
+  display:flex;flex-direction:column;
+  transition:transform var(--d) var(--e-out),box-shadow var(--d),border-color var(--d);
+}
+.tool-detail-card:hover{transform:translateY(-3px);box-shadow:var(--sh-3);border-color:var(--border2)}
+.tdc-header{
+  padding:var(--s5);border-bottom:1px solid var(--border);
+  display:flex;align-items:flex-start;gap:14px;
+}
+.tdc-icon{
+  width:48px;height:48px;border-radius:13px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;flex-shrink:0;
+}
+.tdc-o{background:var(--accent-tint);border:1px solid var(--accent-tint2)}
+.tdc-b{background:var(--blue-tint);border:1px solid rgba(29,78,216,.16)}
+.tdc-g{background:var(--green-tint);border:1px solid rgba(18,120,78,.16)}
+.tdc-p{background:var(--violet-tint);border:1px solid rgba(109,40,217,.16)}
+.tdc-info h3{font-size:var(--t-lg);font-weight:700;color:var(--ink);margin-bottom:5px;letter-spacing:-.2px}
+.tdc-info p{font-size:var(--t-sm);color:var(--ink2);line-height:1.6}
+.tdc-feats{padding:var(--s4) var(--s5) var(--s5);display:flex;flex-direction:column;gap:10px;margin-top:auto}
+.tdc-feat{display:flex;align-items:flex-start;gap:10px;font-size:var(--t-sm);color:var(--ink2);line-height:1.45}
+.tdc-feat::before{
+  content:'✓';color:var(--green);font-weight:800;font-size:11px;
+  flex-shrink:0;width:16px;height:16px;border-radius:50%;background:var(--green-tint);
+  display:flex;align-items:center;justify-content:center;margin-top:2px;
+}
+
+/* ── TESTIMONIALS ── */
+.testi-grid-desktop{display:grid;gap:var(--s4)}
+.testi{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r-lg);padding:var(--s6);
+  box-shadow:var(--sh-1);display:flex;flex-direction:column;
+  transition:transform var(--d) var(--e-out),box-shadow var(--d);
+}
+.testi:hover{transform:translateY(-3px);box-shadow:var(--sh-3)}
+.testi-stars{color:#e0a800;font-size:14px;letter-spacing:3px;margin-bottom:var(--s3)}
+.testi-quote{
+  font-family:var(--ff-head);font-style:italic;
+  font-size:var(--t-lg);color:var(--ink);line-height:1.55;
+  margin-bottom:var(--s5);flex:1;letter-spacing:-.1px;
+}
+.testi-by{display:flex;align-items:center;gap:11px}
+.testi-av{
+  width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(145deg,var(--accent2),var(--accent));color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:14px;flex-shrink:0;
+}
+.testi-name{font-size:var(--t-sm);font-weight:700;color:var(--ink)}
+.testi-biz{font-size:var(--t-xs);color:var(--ink3)}
+
+/* ── PRICING ── */
+.pricing-section{background:var(--ink);padding:var(--s9) var(--gutter);position:relative;overflow:hidden}
+.pricing-section::before{
+  content:'';position:absolute;top:-30%;left:50%;transform:translateX(-50%);
+  width:min(760px,120%);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,rgba(232,68,10,.16),transparent 62%);
+  pointer-events:none;
+}
+.pricing-inner{position:relative;max-width:var(--container);margin:0 auto}
+.pricing-sec-title{
+  font-family:var(--ff-head);font-weight:400;
+  font-size:clamp(31px,6.6vw,48px);
+  color:#fff;letter-spacing:-.8px;
+  line-height:1.06;margin-bottom:var(--s3);text-align:center;text-wrap:balance;
+}
+.pricing-sec-sub{
+  font-size:var(--t-md);color:rgba(255,255,255,.5);
+  font-weight:300;margin-bottom:var(--s7);text-align:center;
+}
+.plan-card{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:var(--r-lg);padding:var(--s7) var(--s6) var(--s6);
+  position:relative;
+}
+.plan-card.hot{
+  background:linear-gradient(165deg,rgba(232,68,10,.12),rgba(232,68,10,.04));
+  border-color:rgba(232,68,10,.38);
+  box-shadow:0 20px 60px rgba(0,0,0,.35);
+}
+.hot-label{
+  position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+  background:var(--accent);color:#fff;
+  font-size:11px;font-weight:800;letter-spacing:1px;
+  text-transform:uppercase;padding:6px 16px;border-radius:var(--r-pill);
+  white-space:nowrap;box-shadow:0 4px 14px rgba(232,68,10,.5);
+}
+.plan-name-label{
+  font-size:11px;font-weight:800;text-transform:uppercase;
+  letter-spacing:2px;color:rgba(255,255,255,.45);margin-bottom:var(--s4);
+}
+.plan-price-big{
+  font-family:var(--ff-head);font-size:60px;
+  color:#fff;letter-spacing:-2px;line-height:1;margin-bottom:var(--s2);
+  display:flex;align-items:baseline;gap:3px;
+}
+.plan-price-big sup{
+  font-size:24px;font-weight:400;letter-spacing:0;
+  font-family:var(--ff-body);vertical-align:baseline;top:0;
+  align-self:flex-start;margin-top:8px;
+}
+.plan-price-big .mo{
+  font-size:var(--t-md);font-weight:400;color:rgba(255,255,255,.4);
+  letter-spacing:0;font-family:var(--ff-body);margin-left:5px;
+}
+.plan-desc-text{font-size:var(--t-sm);color:rgba(255,255,255,.5);margin-bottom:var(--s6);line-height:1.6}
+.plan-feats{list-style:none;display:flex;flex-direction:column;gap:11px;margin-bottom:var(--s6)}
+.plan-feats li{
+  font-size:var(--t-sm);color:rgba(255,255,255,.78);
+  display:flex;align-items:flex-start;gap:10px;line-height:1.45;
+}
+.plan-feats li .ck{
+  color:#4ade80;font-size:10px;flex-shrink:0;font-weight:900;
+  width:17px;height:17px;border-radius:50%;background:rgba(74,222,128,.14);
+  display:flex;align-items:center;justify-content:center;margin-top:1px;
+}
+.plan-feats li.off{color:rgba(255,255,255,.25)}
+.plan-feats li.off .ck{color:rgba(255,255,255,.15);background:rgba(255,255,255,.05)}
+.btn-plan-hot{
+  display:block;width:100%;padding:16px;border-radius:var(--r);
+  font-size:var(--t-md);font-weight:700;
+  font-family:var(--ff-body);transition:all var(--d) var(--e-out);
+  background:var(--accent);color:#fff;
+  box-shadow:0 4px 20px rgba(232,68,10,.4);text-align:center;
+}
+.btn-plan-hot:hover{background:var(--accent2);transform:translateY(-2px);box-shadow:0 8px 28px rgba(232,68,10,.5)}
+.btn-plan-hot:active{transform:translateY(0)}
+.btn-plan-hot:focus-visible{box-shadow:0 0 0 2px var(--ink),0 0 0 4px var(--accent2)}
+.btn-plan-ghost{
+  display:block;width:100%;padding:16px;border-radius:var(--r);
+  font-size:var(--t-md);font-weight:700;
+  font-family:var(--ff-body);transition:all var(--d);
+  background:transparent;color:rgba(255,255,255,.65);
+  border:1px solid rgba(255,255,255,.15);text-align:center;
+}
+.btn-plan-ghost:hover{background:rgba(255,255,255,.06);color:#fff}
+.plan-note{text-align:center;margin-top:var(--s5);font-size:var(--t-xs);color:rgba(255,255,255,.32)}
+
+/* ── CTA ── */
+.cta-section{
+  padding:var(--s10) var(--gutter);text-align:center;
+  background:var(--bg2);border-top:1px solid var(--border);
+}
+.cta-inner{max-width:640px;margin:0 auto}
+.cta-title{
+  font-family:var(--ff-head);font-weight:400;
+  font-size:clamp(33px,7.4vw,54px);
+  color:var(--ink);letter-spacing:-1px;
+  line-height:1.06;margin-bottom:var(--s4);text-wrap:balance;
+}
+.cta-sub{font-size:var(--t-md);color:var(--ink2);font-weight:300;line-height:1.68;margin-bottom:var(--s6)}
+.cta-note{margin-top:var(--s4);font-size:var(--t-sm);color:var(--ink3)}
+
+/* ── FOOTER ── */
+.footer{background:var(--ink);padding:var(--s7) var(--gutter);text-align:center}
+.footer-inner{max-width:var(--container);margin:0 auto}
+.footer-logo{
+  font-family:var(--ff-head);font-size:21px;color:#fff;
+  display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:var(--s4);
+}
+.footer-links{display:flex;justify-content:center;gap:var(--s6);flex-wrap:wrap;margin-bottom:var(--s4)}
+.footer-links a{font-size:var(--t-sm);color:rgba(255,255,255,.42);text-decoration:none;transition:color var(--d)}
+.footer-links a:hover{color:#fff}
+.footer-links a:focus-visible{box-shadow:0 0 0 2px var(--ink),0 0 0 4px var(--accent2)}
+.footer-copy{font-size:var(--t-xs);color:rgba(255,255,255,.28)}
+
+/* ── BANDS & WRAPPERS ── */
+.testi-band{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.testi-band .section{padding-top:var(--s9);padding-bottom:var(--s9)}
+.pricing-card-wrap{max-width:480px;margin:0 auto}
+.pricing-card-wrap .plan-card{margin-bottom:0}
+
+/* ── LANDING: TABLET & UP ── */
+@media(min-width:768px){
+  .nav-links{display:flex}
+  .hero{
+    padding:var(--s10) var(--gutter) 0;
+    display:grid;grid-template-columns:1.05fr .95fr;gap:var(--s9);align-items:center;
+  }
+  .hero-ctas{flex-direction:row;flex-wrap:wrap}
+  .btn-main,.btn-outline{width:auto;display:inline-block}
+  .btn-main{padding:16px 34px}
+  .btn-outline{padding:15px 26px}
+  .hero-proof{flex-direction:row;flex-wrap:wrap;gap:var(--s6)}
+  .hero-right{display:block}
+  .tools-preview{padding:var(--s7) var(--gutter)}
+  .tools-preview-inner{
+    display:grid;grid-template-columns:repeat(2,1fr);
+    column-gap:var(--s8);align-items:start;
+  }
+  .tools-preview-label{grid-column:1/-1}
+  .tool-preview-card:nth-last-child(2){border-bottom:none}
+  .stats-strip{
+    grid-template-columns:repeat(4,1fr);max-width:var(--container);margin:0 auto;
+    border-left:1px solid var(--border);border-right:1px solid var(--border);
+  }
+  .stat-item{padding:var(--s6) var(--s4)}
+  .section{padding:var(--s10) var(--gutter)}
+  .tools-grid-desktop{grid-template-columns:repeat(2,1fr);gap:var(--s5)}
+  /* Lead tool runs full width so 7 cards never leave an orphan in the last row */
+  .tool-detail-card.flagship{grid-column:1/-1;flex-direction:row;align-items:stretch}
+  .tool-detail-card.flagship .tdc-header{
+    border-bottom:none;border-right:1px solid var(--border);
+    flex:1;align-items:center;padding:var(--s6);
+  }
+  .tool-detail-card.flagship .tdc-icon{width:56px;height:56px;font-size:26px}
+  .tool-detail-card.flagship .tdc-info h3{font-size:var(--t-xl)}
+  .tool-detail-card.flagship .tdc-info p{font-size:var(--t-base);max-width:44ch}
+  .tool-detail-card.flagship .tdc-feats{
+    flex:1;display:grid;grid-template-columns:1fr 1fr;
+    gap:12px var(--s6);align-content:center;padding:var(--s6);margin-top:0;
+  }
+  .testi-grid-desktop{grid-template-columns:repeat(3,1fr);gap:var(--s5)}
+  .pricing-section{padding:var(--s10) var(--gutter)}
+  .footer{padding:var(--s8) var(--gutter)}
+  .footer-inner{
+    display:grid;grid-template-columns:auto 1fr auto;
+    align-items:center;gap:var(--s6);text-align:left;
+  }
+  .footer-logo{margin-bottom:0;justify-content:flex-start}
+  .footer-links{margin-bottom:0;justify-content:center}
+}
+@media(min-width:1024px){
+  .tools-grid-desktop{grid-template-columns:repeat(3,1fr)}
+}
+
+/* ═══════════════════════════════════════════
+   APP WORKSPACE
+═══════════════════════════════════════════ */
+#view-app{min-height:100vh;min-height:100dvh;background:var(--bg);display:none}
+#view-app.active{display:flex;flex-direction:column}
+
+/* ── TOP BAR ── */
+.app-topbar{
+  height:var(--topbar-h);background:var(--surface);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  gap:var(--s4);padding:0 var(--s4);flex-shrink:0;
+  position:sticky;top:0;z-index:100;
+}
+.app-logo-sm{
+  font-family:var(--ff-head);font-size:19px;color:var(--ink);
+  display:flex;align-items:center;gap:9px;letter-spacing:-.2px;
+  padding:6px 8px;margin-left:-8px;border-radius:var(--r-sm);
+  transition:background var(--d);
+}
+.app-logo-sm:hover{background:var(--bg2)}
+.app-logo-sm .lm{
+  width:28px;height:28px;border-radius:8px;
+  background:linear-gradient(145deg,var(--accent2),var(--accent));color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:800;font-family:var(--ff-body);flex-shrink:0;
+}
+.app-user-row{display:flex;align-items:center;gap:10px}
+.plan-chip{
+  background:var(--accent-tint);border:1px solid var(--accent-tint2);
+  color:var(--accent);font-size:10px;font-weight:800;
+  padding:5px 11px;border-radius:var(--r-pill);
+  text-transform:uppercase;letter-spacing:.6px;white-space:nowrap;
+}
+.app-av{
+  width:34px;height:34px;border-radius:50%;
+  background:linear-gradient(145deg,var(--accent2),var(--accent));color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:13px;flex-shrink:0;
+  box-shadow:0 2px 6px rgba(232,68,10,.24);
+}
+
+/* ── BOTTOM TAB BAR (mobile) ── */
+.tab-bar{
+  display:flex;background:rgba(255,255,255,.94);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-top:1px solid var(--border);flex-shrink:0;
+  position:sticky;bottom:0;z-index:100;
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+.tab-item{
+  flex:1;min-width:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  padding:9px 1px 7px;
+  font-size:8.5px;font-weight:700;color:var(--ink3);
+  text-transform:uppercase;letter-spacing:0;
+  border-top:2px solid transparent;
+  transition:color var(--d),border-color var(--d),background var(--d);
+  gap:3px;position:relative;
+}
+.tab-item.active{color:var(--accent);border-top-color:var(--accent);background:var(--accent-tint)}
+.tab-item:active{background:var(--bg2)}
+.tab-item span:last-child{
+  max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.tab-icon{font-size:18px;line-height:1}
+@media(min-width:400px){.tab-item{font-size:9px;letter-spacing:.2px;padding-left:2px;padding-right:2px}}
+
+/* ── LAYOUT ── */
+.app-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+
+/* ── SIDEBAR (desktop) ── */
+.app-sidebar{display:none}
+.sidebar-section{
+  font-size:10px;font-weight:800;text-transform:uppercase;
+  letter-spacing:2px;color:var(--ink4);
+  padding:0 var(--s5);margin:var(--s5) 0 var(--s2);
+}
+.sidebar-section:first-child{margin-top:0}
+.sidebar-item{
+  display:flex;align-items:center;gap:11px;
+  padding:10px var(--s5);font-size:var(--t-sm);font-weight:500;
+  color:var(--ink2);cursor:pointer;
+  border-left:2.5px solid transparent;
+  transition:color var(--d-fast),background var(--d-fast),border-color var(--d-fast);
+  width:100%;text-align:left;
+}
+.sidebar-item:hover{color:var(--ink);background:var(--bg2)}
+.sidebar-item.active{
+  color:var(--accent);background:var(--accent-tint);
+  border-left-color:var(--accent);font-weight:700;
+}
+.sidebar-item:focus-visible{box-shadow:inset var(--ring)}
+.sidebar-item-icon{font-size:16px;width:20px;text-align:center;flex-shrink:0}
+.sidebar-upgrade{margin-top:auto;padding:var(--s4);border-top:1px solid var(--border)}
+.upgrade-box{
+  background:linear-gradient(160deg,var(--accent-tint2),var(--accent-tint));
+  border:1px solid var(--accent-tint2);
+  border-radius:var(--r);padding:var(--s4);
+}
+.upgrade-box strong{font-size:var(--t-xs);color:var(--accent);display:block;margin-bottom:5px;font-weight:800}
+.upgrade-box p{font-size:11px;color:var(--ink2);line-height:1.5;margin-bottom:11px}
+.upgrade-box button{
+  width:100%;padding:9px;border-radius:var(--r-sm);
+  background:var(--accent);color:#fff;
+  font-size:var(--t-xs);font-weight:700;font-family:var(--ff-body);
+  transition:background var(--d),transform var(--d);
+}
+.upgrade-box button:hover{background:var(--accent2);transform:translateY(-1px)}
+
+/* ── TOOL PANELS ── */
+.tool-panel{display:none;padding:var(--s5) var(--s4) var(--s6)}
+.tool-panel.active{display:block;animation:fadeUp var(--d-slow) var(--e-out)}
+
+.panel-header{
+  margin-bottom:var(--s5);padding-bottom:var(--s5);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:flex-start;gap:14px;
+}
+.panel-icon{
+  width:46px;height:46px;border-radius:13px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:21px;
+  background:var(--accent-tint);border:1px solid var(--accent-tint2);
+}
+.panel-heading{min-width:0}
+.panel-title{
+  font-family:var(--ff-head);font-weight:400;font-size:28px;
+  color:var(--ink);letter-spacing:-.5px;margin-bottom:3px;line-height:1.15;
+}
+.panel-sub{font-size:var(--t-sm);color:var(--ink3);line-height:1.55}
+
+/* ── CARDS ── */
+.app-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r-lg);overflow:hidden;margin-bottom:var(--s4);
+  box-shadow:var(--sh-1);
+}
+.app-card-head{
+  padding:14px var(--s5);border-bottom:1px solid var(--border);
+  background:var(--surface2);
+  display:flex;align-items:center;justify-content:space-between;gap:var(--s3);
+  min-height:50px;
+}
+.app-card-title{
+  font-size:var(--t-sm);font-weight:700;color:var(--ink);
+  display:flex;align-items:center;gap:8px;
+}
+.app-card-body{padding:var(--s5)}
+
+/* ── FORM ── */
+.fg{display:flex;flex-direction:column;gap:6px;margin-bottom:var(--s4)}
+.fg:last-of-type{margin-bottom:0}
+.fl{
+  font-size:11px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.9px;color:var(--ink3);
+  display:flex;align-items:center;gap:6px;
+}
+.fl .opt{
+  font-size:9px;font-weight:700;letter-spacing:.4px;color:var(--ink4);
+  background:var(--bg2);border-radius:var(--r-pill);padding:2px 7px;text-transform:uppercase;
+}
+.fi,.fs,.ft{
+  background:var(--bg);border:1.5px solid var(--border);
+  border-radius:var(--r-sm);padding:12px 14px;
+  color:var(--ink);font-family:var(--ff-body);font-size:var(--t-base);
+  outline:none;width:100%;
+  transition:border-color var(--d),box-shadow var(--d),background var(--d);
+  -webkit-appearance:none;appearance:none;
+}
+.fi::placeholder,.ft::placeholder{color:var(--ink4)}
+.fi:hover,.fs:hover,.ft:hover{border-color:var(--border3)}
+.fi:focus,.fs:focus,.ft:focus{
+  border-color:var(--accent);background:var(--surface);
+  box-shadow:var(--ring-inset);
+}
+.ft{resize:vertical;min-height:96px;line-height:1.6}
+.fs{
+  cursor:pointer;padding-right:40px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7' viewBox='0 0 11 7'%3E%3Cpath d='M1.5 1.5L5.5 5.5l4-4' stroke='%238c847d' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 15px center;
+}
+.fhint{font-size:11px;color:var(--ink4);line-height:1.5}
+
+/* ── RUN BUTTON ── */
+.btn-run{
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  width:100%;padding:15px;border-radius:var(--r);
+  background:var(--accent);color:#fff;
+  font-size:var(--t-base);font-weight:700;font-family:var(--ff-body);
+  box-shadow:var(--sh-accent);
+  transition:all var(--d) var(--e-out);margin-top:var(--s5);
+}
+.btn-run:hover:not(:disabled){background:var(--accent2);box-shadow:var(--sh-accent-hi);transform:translateY(-2px)}
+.btn-run:active:not(:disabled){transform:translateY(0)}
+.btn-run:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+.btn-run .btn-spin{
+  width:16px;height:16px;border-radius:50%;flex-shrink:0;
+  border:2px solid rgba(255,255,255,.35);border-top-color:#fff;
+  animation:spin .7s linear infinite;display:none;
+}
+.btn-run.is-busy .btn-spin{display:block}
+
+/* ── LOADING (inline) ── */
+.loading-block{padding:var(--s5) 0;display:none}
+.loading-block.show{display:block;animation:fadeIn var(--d) ease}
+.spinner{
+  width:34px;height:34px;border:3px solid var(--border);
+  border-top-color:var(--accent);border-radius:50%;
+  animation:spin .8s linear infinite;margin:0 auto var(--s3);
+}
+.loading-text{font-size:var(--t-sm);color:var(--ink3);text-align:center;margin-bottom:var(--s5)}
+/* Skeleton preview so the wait has shape, not just a spinner */
+.skel{display:flex;flex-direction:column;gap:11px}
+.skel-line{
+  height:12px;border-radius:var(--r-pill);
+  background:linear-gradient(90deg,var(--bg2) 25%,var(--bg3) 37%,var(--bg2) 63%);
+  background-size:200% 100%;animation:shimmer 1.4s linear infinite;
+}
+.skel-line.tall{height:64px;border-radius:var(--r)}
+.skel-line.w80{width:80%}
+.skel-line.w60{width:60%}
+.skel-line.w40{width:40%}
+
+/* ── EMPTY STATE ── */
+.placeholder{
+  text-align:center;padding:var(--s8) var(--s5);color:var(--ink3);
+  font-size:var(--t-sm);line-height:1.65;
+  display:flex;flex-direction:column;align-items:center;
+}
+.placeholder-icon{
+  font-size:26px;margin-bottom:var(--s4);opacity:.9;
+  width:60px;height:60px;border-radius:50%;background:var(--bg2);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.placeholder strong{
+  display:block;font-size:var(--t-md);font-weight:700;color:var(--ink);
+  margin-bottom:6px;font-family:var(--ff-body);
+}
+.placeholder p{max-width:36ch}
+.ph-steps{
+  display:flex;flex-direction:column;gap:9px;margin-top:var(--s5);
+  text-align:left;width:100%;max-width:280px;
+}
+.ph-step{display:flex;align-items:flex-start;gap:10px;font-size:var(--t-xs);color:var(--ink3);line-height:1.5}
+.ph-step b{
+  flex-shrink:0;width:19px;height:19px;border-radius:50%;
+  background:var(--bg2);color:var(--ink2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:800;
+}
+
+/* ── OUTPUT ── */
+.output-box{display:none;font-size:var(--t-base);color:var(--ink2);line-height:1.75}
+.output-box.show{display:block;animation:fadeUp var(--d-slow) var(--e-out)}
+.output-box h3{
+  font-size:var(--t-sm);font-weight:800;color:var(--ink);
+  margin:var(--s5) 0 var(--s2);padding-top:var(--s5);
+  border-top:1px solid var(--border);
+  text-transform:uppercase;letter-spacing:.8px;
+}
+.output-box h3:first-child{margin-top:0;padding-top:0;border-top:none}
+.output-box ul{padding-left:var(--s5);margin:var(--s2) 0}
+.output-box li{margin-bottom:7px}
+.output-box li::marker{color:var(--ink4)}
+.output-box strong{color:var(--ink);font-weight:700}
+
+/* ── AUDIT SCORE ── */
+.audit-score-card{
+  background:linear-gradient(150deg,#262019,var(--ink));
+  border-radius:var(--r-lg);padding:var(--s5);margin-bottom:var(--s5);color:#fff;
+  display:flex;align-items:center;gap:var(--s5);flex-wrap:wrap;
+}
+.score-ring{
+  width:78px;height:78px;border-radius:50%;flex-shrink:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-shadow:0 6px 20px rgba(0,0,0,.35);
+}
+.score-ring-num{font-family:var(--ff-head);font-size:30px;line-height:1;color:#fff}
+.score-ring-of{font-size:10px;opacity:.7;margin-top:2px;color:#fff;letter-spacing:.5px}
+.score-detail{flex:1;min-width:200px}
+.score-detail h3{font-size:var(--t-lg);font-weight:700;color:#fff;margin-bottom:5px}
+.score-detail p{font-size:var(--t-sm);color:rgba(255,255,255,.6);line-height:1.6}
+.score-tags{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.stag{
+  padding:4px 11px;border-radius:var(--r-pill);font-size:11px;font-weight:700;
+  border:1px solid rgba(255,255,255,.1);
+}
+.stag-r{background:rgba(239,68,68,.18);color:#fca5a5}
+.stag-g{background:rgba(74,222,128,.18);color:#86efac}
+.stag-y{background:rgba(234,179,8,.18);color:#fde047}
+
+/* ── RESULT TABS ── */
+.rtabs{
+  display:flex;gap:2px;border-bottom:1px solid var(--border);
+  margin-bottom:var(--s5);overflow-x:auto;scrollbar-width:none;
+}
+.rtabs::-webkit-scrollbar{display:none}
+.rtab{
+  padding:11px 15px;font-size:var(--t-sm);font-weight:600;
+  color:var(--ink3);border-bottom:2.5px solid transparent;
+  white-space:nowrap;cursor:pointer;flex-shrink:0;margin-bottom:-1px;
+  transition:color var(--d-fast),border-color var(--d-fast),background var(--d-fast);
+  border-radius:var(--r-sm) var(--r-sm) 0 0;font-family:var(--ff-body);
+}
+.rtab:hover{color:var(--ink2);background:var(--bg2)}
+.rtab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.rtab-pane{display:none}
+.rtab-pane.active{display:block;animation:fadeUp var(--d) var(--e-out)}
+
+/* ── AD COPY VARIANTS ── */
+.variant-card{
+  background:var(--bg);border:1.5px solid var(--border);
+  border-radius:var(--r);padding:var(--s5);margin-bottom:var(--s3);
+  transition:border-color var(--d),box-shadow var(--d);
+}
+.variant-card:hover{border-color:var(--border2);box-shadow:var(--sh-1)}
+.variant-label{
+  font-size:10px;font-weight:800;text-transform:uppercase;
+  letter-spacing:1.2px;color:var(--ink4);margin-bottom:11px;
+}
+.variant-headline{font-size:var(--t-md);font-weight:600;color:#1a0dab;margin-bottom:3px;line-height:1.35}
+.variant-url{font-size:var(--t-xs);color:#006621;margin-bottom:6px}
+.variant-desc{font-size:var(--t-sm);color:var(--ink2);line-height:1.6}
+.variant-footer{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:var(--s3);padding-top:11px;border-top:1px solid var(--border);
+  flex-wrap:wrap;gap:var(--s2);
+}
+.char-note{font-size:11px;color:var(--ink3);font-family:var(--ff-mono)}
+.btn-copy-v{
+  padding:8px 16px;border-radius:var(--r-sm);font-size:var(--t-xs);font-weight:600;
+  background:var(--surface);border:1px solid var(--border2);color:var(--ink2);
+  font-family:var(--ff-body);transition:all var(--d-fast);white-space:nowrap;
+}
+.btn-copy-v:hover{border-color:var(--ink3);color:var(--ink)}
+.btn-copy-v:active{transform:translateY(1px)}
+
+/* ── APP: TABLET & UP ── */
+@media(min-width:768px){
+  .app-topbar{padding:0 var(--s6)}
+  .tab-bar{display:none}
+  .app-scroll{display:flex;align-items:stretch}
+  .app-sidebar{
+    width:240px;flex-shrink:0;
+    background:var(--surface);border-right:1px solid var(--border);
+    padding:var(--s6) 0 0;display:flex;flex-direction:column;
+    height:calc(100vh - var(--topbar-h));position:sticky;top:var(--topbar-h);
+    overflow-y:auto;
+  }
+  .app-main-area{flex:1;min-width:0;padding:var(--s7) var(--s7) var(--s9)}
+  .tool-panel{padding:0;max-width:1080px}
+  .panel-header{margin-bottom:var(--s6);padding-bottom:var(--s6)}
+  .panel-title{font-size:34px}
+  .panel-sub{font-size:var(--t-base)}
+  .two-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:var(--s5);align-items:start}
+  .two-col-eq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s5);align-items:start}
+  .two-col > .app-card,.two-col-eq > .app-card{margin-bottom:0}
+  /* Give the results pane presence before there are any results */
+  .two-col > .app-card:last-child,.two-col-eq > .app-card:last-child{
+    min-height:520px;display:flex;flex-direction:column;
+  }
+  .two-col > .app-card:last-child > .app-card-body,
+  .two-col-eq > .app-card:last-child > .app-card-body{flex:1;display:flex;flex-direction:column}
+  .two-col > .app-card:last-child .placeholder,
+  .two-col-eq > .app-card:last-child .placeholder{margin:auto 0;justify-content:center}
+  /* Keep the form in view while long results scroll beside it */
+  .two-col > .app-card:first-child{position:sticky;top:var(--s7)}
+  .f-two{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}
+  .audit-score-card{padding:var(--s6)}
+}
+@media(max-width:767px){
+  .two-col,.two-col-eq,.f-two{display:block}
+}
+
+/* ═══════════════════════════════════════════
+   MOBILE RESULT SCREEN
+═══════════════════════════════════════════ */
+.result-screen{
+  display:none;position:fixed;inset:0;
+  background:var(--bg);z-index:500;
+  flex-direction:column;overflow:hidden;
+}
+.result-screen.open{display:flex;animation:fadeIn var(--d) ease}
+.rs-topbar{
+  height:58px;flex-shrink:0;
+  background:var(--surface);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:var(--s3);padding:0 var(--s4);
+  padding-top:env(safe-area-inset-top,0px);box-sizing:content-box;
+}
+.rs-back{
+  width:38px;height:38px;border-radius:50%;
+  background:var(--bg2);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:19px;flex-shrink:0;color:var(--ink2);
+  transition:background var(--d-fast),color var(--d-fast);user-select:none;
+}
+.rs-back:hover{background:var(--bg3);color:var(--ink)}
+.rs-back:active{background:var(--border2)}
+.rs-title{font-family:var(--ff-head);font-size:var(--t-xl);color:var(--ink);letter-spacing:-.2px;flex:1;min-width:0;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rs-body{
+  flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:var(--s5) var(--s4);
+  padding-bottom:calc(var(--s10) + env(safe-area-inset-bottom,0px));
+}
+.rs-body .audit-score-card{margin-bottom:var(--s5)}
+.rs-body h3{
+  font-size:var(--t-sm);font-weight:800;color:var(--ink);
+  margin:var(--s5) 0 var(--s2);padding-top:var(--s5);
+  border-top:1px solid var(--border);text-transform:uppercase;letter-spacing:.8px;
+}
+.rs-body h3:first-child{margin-top:0;padding-top:0;border-top:none}
+.rs-body ul{padding-left:var(--s5);margin:var(--s2) 0}
+.rs-body li{margin-bottom:7px;font-size:var(--t-base);color:var(--ink2);line-height:1.7}
+.rs-body li::marker{color:var(--ink4)}
+.rs-body strong{color:var(--ink);font-weight:700}
+.rs-body .rtab-pane{font-size:var(--t-base);color:var(--ink2);line-height:1.75}
+
+/* ═══════════════════════════════════════════
+   FULL-SCREEN LOADING OVERLAY
+═══════════════════════════════════════════ */
+.loading-overlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(249,247,244,.96);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  z-index:600;flex-direction:column;
+  align-items:center;justify-content:center;gap:var(--s4);
+  padding:var(--s7);
+}
+.loading-overlay.open{display:flex;animation:fadeIn var(--d) ease}
+.lo-spin{
+  width:54px;height:54px;border-radius:50%;
+  border:4px solid var(--border);border-top-color:var(--accent);
+  animation:spin .8s linear infinite;margin-bottom:var(--s2);
+}
+.lo-h{font-family:var(--ff-head);font-size:26px;color:var(--ink);text-align:center;letter-spacing:-.4px}
+.lo-p{font-size:var(--t-sm);color:var(--ink3);text-align:center;max-width:30ch;line-height:1.6}
+.lo-steps{display:flex;flex-direction:column;gap:11px;margin-top:var(--s3);width:100%;max-width:300px}
+.lo-step{
+  display:flex;align-items:center;gap:11px;
+  font-size:var(--t-sm);color:var(--ink3);opacity:.4;
+  transition:opacity var(--d-slow),color var(--d-slow);
+}
+.lo-step.active{opacity:1;color:var(--accent);font-weight:600}
+.lo-step.done{opacity:1;color:var(--green)}
+.lo-dot{
+  width:16px;height:16px;border-radius:50%;flex-shrink:0;
+  border:2px solid currentColor;
+  display:flex;align-items:center;justify-content:center;
+  font-size:9px;font-weight:900;
+}
+.lo-step.active .lo-dot{background:currentColor;box-shadow:0 0 0 4px var(--accent-tint)}
+.lo-step.done .lo-dot{background:currentColor;color:var(--green)}
+.lo-step.done .lo-dot::after{content:'✓';color:#fff}
+
+/* ═══════════════════════════════════════════
+   AUTH
+═══════════════════════════════════════════ */
+#view-auth{
+  min-height:100vh;min-height:100dvh;background:var(--bg);
+  display:none;position:relative;
+}
+#view-auth.active{display:grid;grid-template-columns:1fr}
+
+/* Brand panel — desktop only */
+.auth-aside{display:none}
+.auth-main{
+  display:flex;align-items:center;justify-content:center;
+  padding:var(--s10) var(--gutter) var(--s7);position:relative;min-width:0;
+}
+.auth-main::before{
+  content:'';position:absolute;inset:0;
+  background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(ellipse at center,#000,transparent 72%);
+  mask-image:radial-gradient(ellipse at center,#000,transparent 72%);
+  opacity:.55;pointer-events:none;
+}
+.auth-box{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r-xl);padding:var(--s7) var(--s6);
+  width:100%;max-width:452px;box-shadow:var(--sh-3);
+  position:relative;z-index:1;
+}
+.auth-logo{display:flex;align-items:center;gap:11px;justify-content:center;margin-bottom:var(--s6)}
+.auth-logo-mark{
+  width:40px;height:40px;border-radius:11px;
+  background:linear-gradient(145deg,var(--accent2),var(--accent));color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;font-weight:800;font-family:var(--ff-body);
+  box-shadow:0 3px 10px rgba(232,68,10,.3);
+}
+.auth-logo-text{font-family:var(--ff-head);font-size:25px;color:var(--ink);letter-spacing:-.3px}
+.auth-tabs{
+  display:flex;background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--r);padding:4px;margin-bottom:var(--s6);
+}
+.auth-tab{
+  flex:1;padding:10px;border-radius:var(--r-sm);
+  font-size:var(--t-sm);font-weight:600;text-align:center;
+  transition:all var(--d);color:var(--ink3);
+  background:transparent;font-family:var(--ff-body);
+}
+.auth-tab:hover{color:var(--ink2)}
+.auth-tab.active{background:var(--surface);color:var(--ink);box-shadow:var(--sh-1);font-weight:700}
+
+.trial-banner{
+  background:linear-gradient(135deg,var(--accent-tint2),var(--accent-tint));
+  border:1px solid var(--accent-tint2);
+  border-radius:var(--r);padding:14px var(--s4);margin-bottom:var(--s6);
+  display:flex;align-items:flex-start;gap:11px;
+}
+.trial-banner-icon{font-size:20px;flex-shrink:0;line-height:1.3}
+.trial-banner-text strong{display:block;font-size:var(--t-sm);font-weight:700;color:var(--ink);margin-bottom:3px}
+.trial-banner-text span{font-size:var(--t-xs);color:var(--ink2);line-height:1.55}
+
+.btn-google{
+  width:100%;display:flex;align-items:center;justify-content:center;gap:12px;
+  padding:13px 20px;border-radius:var(--r);
+  background:var(--surface);color:var(--ink);border:1.5px solid var(--border2);
+  font-size:var(--t-base);font-weight:600;font-family:var(--ff-body);
+  transition:all var(--d);margin-bottom:var(--s4);
+}
+.btn-google:hover{border-color:var(--ink3);background:var(--bg);box-shadow:var(--sh-1)}
+.btn-google:active{transform:translateY(1px)}
+.google-icon{width:19px;height:19px;flex-shrink:0}
+
+.auth-divider{display:flex;align-items:center;gap:var(--s3);margin-bottom:var(--s5)}
+.auth-divider-line{flex:1;height:1px;background:var(--border)}
+.auth-divider-text{font-size:var(--t-xs);color:var(--ink4);white-space:nowrap}
+
+.auth-form{display:flex;flex-direction:column;gap:var(--s4);margin-bottom:var(--s5)}
+.afield{display:flex;flex-direction:column;gap:6px;position:relative}
+.afield-label{
+  font-size:11px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.9px;color:var(--ink3);
+}
+.auth-input{
+  width:100%;padding:13px 16px;
+  background:var(--bg);border:1.5px solid var(--border);
+  border-radius:var(--r);font-size:var(--t-base);
+  color:var(--ink);font-family:var(--ff-body);
+  outline:none;transition:border-color var(--d),box-shadow var(--d),background var(--d);
+}
+.auth-input:hover{border-color:var(--border3)}
+.auth-input:focus{border-color:var(--accent);background:var(--surface);box-shadow:var(--ring-inset)}
+.auth-input::placeholder{color:var(--ink4)}
+.auth-input.invalid{border-color:var(--red);background:var(--red-tint)}
+.auth-input.invalid:focus{box-shadow:0 0 0 3px rgba(192,57,43,.14)}
+.afield-error{
+  font-size:var(--t-xs);color:var(--red);font-weight:600;
+  display:none;align-items:center;gap:5px;
+}
+.afield-error.show{display:flex;animation:fadeUp var(--d-fast) ease}
+.afield-error::before{content:'⚠';font-size:11px}
+.auth-name-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+.pw-wrap{position:relative}
+.pw-wrap .auth-input{padding-right:64px}
+.pw-toggle{
+  position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  padding:6px 10px;border-radius:var(--r-sm);
+  font-size:11px;font-weight:700;color:var(--ink3);
+  text-transform:uppercase;letter-spacing:.5px;
+  transition:color var(--d-fast),background var(--d-fast);
+}
+.pw-toggle:hover{color:var(--accent);background:var(--accent-tint)}
+
+.btn-auth-primary{
+  width:100%;padding:15px;border-radius:var(--r);
+  font-size:var(--t-base);font-weight:700;font-family:var(--ff-body);
+  background:var(--accent);color:#fff;
+  box-shadow:var(--sh-accent);transition:all var(--d) var(--e-out);
+  display:flex;align-items:center;justify-content:center;gap:9px;
+}
+.btn-auth-primary:hover:not(:disabled){background:var(--accent2);box-shadow:var(--sh-accent-hi);transform:translateY(-2px)}
+.btn-auth-primary:active:not(:disabled){transform:translateY(0)}
+.btn-auth-primary:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.btn-auth-primary.loading{background:var(--ink2);cursor:not-allowed;pointer-events:none;box-shadow:none}
+
+.auth-terms{font-size:11px;color:var(--ink4);text-align:center;line-height:1.65;margin-top:var(--s3)}
+.auth-terms a{color:var(--accent);text-decoration:none}
+.auth-terms a:hover{text-decoration:underline}
+.auth-switch{
+  text-align:center;font-size:var(--t-sm);color:var(--ink2);
+  margin-top:var(--s5);padding-top:var(--s5);border-top:1px solid var(--border);
+}
+.auth-switch span{color:var(--accent);cursor:pointer;font-weight:700}
+.auth-switch span:hover{text-decoration:underline}
+
+.auth-back{
+  position:absolute;top:var(--s5);left:var(--s5);z-index:3;
+  display:flex;align-items:center;gap:7px;
+  font-size:var(--t-sm);font-weight:600;color:var(--ink3);
+  padding:8px 14px;border-radius:var(--r-pill);
+  background:var(--surface);border:1px solid var(--border);
+  transition:all var(--d);font-family:var(--ff-body);box-shadow:var(--sh-1);
+}
+.auth-back:hover{color:var(--ink);border-color:var(--border2);transform:translateX(-2px)}
+
+@media(min-width:900px){
+  #view-auth.active{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}
+  .auth-aside{
+    display:flex;flex-direction:column;justify-content:space-between;
+    background:linear-gradient(165deg,#2a231c,var(--ink));
+    padding:var(--s8) var(--s9);color:#fff;position:relative;overflow:hidden;
+  }
+  .auth-aside::before{
+    content:'';position:absolute;top:-20%;right:-25%;
+    width:70%;aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle,rgba(232,68,10,.28),transparent 65%);
+  }
+  .auth-aside > *{position:relative;z-index:1}
+  .auth-aside-logo{
+    display:flex;align-items:center;gap:11px;
+    font-family:var(--ff-head);font-size:23px;color:#fff;letter-spacing:-.3px;
+  }
+  .auth-aside-h{
+    font-family:var(--ff-head);font-weight:400;
+    font-size:clamp(32px,3.2vw,44px);line-height:1.08;
+    letter-spacing:-1px;margin-bottom:var(--s5);text-wrap:balance;
+  }
+  .auth-aside-h em{font-style:italic;color:var(--accent2)}
+  .auth-aside-list{display:flex;flex-direction:column;gap:14px;margin-bottom:var(--s7)}
+  .auth-aside-item{
+    display:flex;align-items:flex-start;gap:12px;
+    font-size:var(--t-sm);color:rgba(255,255,255,.72);line-height:1.55;
+  }
+  .auth-aside-item i{
+    flex-shrink:0;width:20px;height:20px;border-radius:50%;
+    background:rgba(232,68,10,.22);color:var(--accent2);
+    display:flex;align-items:center;justify-content:center;
+    font-size:10px;font-weight:900;font-style:normal;margin-top:1px;
+  }
+  .auth-aside-quote{
+    border-left:2px solid rgba(232,68,10,.45);padding-left:var(--s4);
+    font-family:var(--ff-head);font-style:italic;font-size:var(--t-lg);
+    color:rgba(255,255,255,.88);line-height:1.55;
+  }
+  .auth-aside-quote cite{
+    display:block;margin-top:10px;font-family:var(--ff-body);font-style:normal;
+    font-size:var(--t-xs);color:rgba(255,255,255,.42);
+  }
+  .auth-main{padding:var(--s8) var(--s7)}
+  .auth-main::before{display:none}
+  .auth-box{
+    border:none;box-shadow:none;background:transparent;
+    padding:0;max-width:420px;
+  }
+  .auth-back{
+    background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);
+    box-shadow:none;color:rgba(255,255,255,.7);
+  }
+  .auth-back:hover{color:#fff;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2)}
+  /* Clear the absolutely-positioned back button above the panel logo */
+  .auth-aside-logo{margin-top:52px}
+  /* The aside already carries the wordmark — don't repeat it over the form */
+  .auth-box .auth-logo{display:none}
+}
+
+/* ═══════════════════════════════════════════
+   STRIPE MODAL
+═══════════════════════════════════════════ */
+.stripe-overlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(26,23,20,.62);z-index:1000;
+  align-items:center;justify-content:center;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:var(--s5);
+}
+.stripe-overlay.open{display:flex;animation:fadeIn var(--d) ease}
+.stripe-modal{
+  background:var(--surface);border-radius:var(--r-xl);
+  padding:var(--s7) var(--s6);max-width:430px;width:100%;
+  box-shadow:var(--sh-4);text-align:center;
+  animation:popIn var(--d-slow) var(--e-out);
+  max-height:calc(100dvh - 40px);overflow-y:auto;
+}
+.stripe-modal h2{
+  font-family:var(--ff-head);font-weight:400;font-size:29px;
+  color:var(--ink);margin-bottom:var(--s2);letter-spacing:-.5px;
+}
+.stripe-modal p{font-size:var(--t-sm);color:var(--ink2);margin-bottom:var(--s6);line-height:1.65}
+.stripe-price-badge{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--r);padding:var(--s5);margin-bottom:var(--s5);
+}
+.stripe-price-main{
+  font-family:var(--ff-head);font-size:46px;
+  color:var(--ink);letter-spacing:-1.5px;line-height:1;margin-bottom:5px;
+}
+.stripe-price-sub{font-size:var(--t-sm);color:var(--ink2)}
+.stripe-trial-note{
+  background:var(--green-tint);border:1px solid rgba(18,120,78,.2);
+  border-radius:var(--r-sm);padding:11px var(--s4);
+  font-size:var(--t-sm);color:var(--green);font-weight:600;margin-bottom:var(--s5);
+  display:flex;align-items:center;gap:8px;justify-content:center;
+}
+.btn-stripe-checkout{
+  width:100%;padding:16px;border-radius:var(--r);
+  background:var(--accent);color:#fff;
+  font-size:var(--t-md);font-weight:700;font-family:var(--ff-body);
+  box-shadow:var(--sh-accent);transition:all var(--d) var(--e-out);margin-bottom:var(--s3);
+}
+.btn-stripe-checkout:hover{background:var(--accent2);transform:translateY(-2px);box-shadow:var(--sh-accent-hi)}
+.stripe-secure{font-size:11px;color:var(--ink4);display:flex;align-items:center;gap:6px;justify-content:center}
+.btn-stripe-close{
+  font-size:var(--t-sm);color:var(--ink3);margin-top:var(--s4);
+  font-family:var(--ff-body);text-decoration:underline;
+  padding:6px 12px;border-radius:var(--r-sm);transition:color var(--d);
+}
+.btn-stripe-close:hover{color:var(--ink)}
+
+/* ═══════════════════════════════════════════
+   TOAST
+═══════════════════════════════════════════ */
+.toast{
+  position:fixed;left:50%;z-index:9999;
+  bottom:calc(var(--s9) + env(safe-area-inset-bottom,0px));
+  transform:translateX(-50%) translateY(14px);
+  display:flex;align-items:center;gap:10px;
+  background:var(--ink);color:#fff;
+  padding:13px 20px;border-radius:var(--r-pill);
+  font-size:var(--t-sm);font-weight:500;font-family:var(--ff-body);
+  box-shadow:var(--sh-4);opacity:0;pointer-events:none;
+  transition:opacity var(--d) ease,transform var(--d) var(--e-out);
+  max-width:calc(100vw - 32px);text-align:left;line-height:1.45;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast::before{content:'';flex-shrink:0;width:7px;height:7px;border-radius:50%;background:var(--ink4)}
+.toast.error::before{background:#f87171}
+.toast.success::before{background:#4ade80}
+@media(min-width:768px){
+  .toast{bottom:var(--s7)}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════ AUTH SCREEN ══════════════════ -->
+<a class="skip-link" href="#main-content">Skip to content</a>
+
+<!-- ══════════════════ AUTH SCREEN ══════════════════ -->
+<div id="view-auth" class="view">
+  <button class="auth-back" onclick="showLanding()">← Back</button>
+
+  <!-- Brand / value panel (desktop only) -->
+  <aside class="auth-aside">
+    <div class="auth-aside-logo"><div class="logo-mark">A</div>AdsGrader</div>
+    <div>
+      <h2 class="auth-aside-h">Run Google Ads like you hired an <em>agency</em>.</h2>
+      <div class="auth-aside-list">
+        <div class="auth-aside-item"><i>✓</i>Seven AI tools — audit, website scan, competitor intel, benchmarks, copy, keywords, campaigns</div>
+        <div class="auth-aside-item"><i>✓</i>Plain-English fixes ranked by what they cost you each month</div>
+        <div class="auth-aside-item"><i>✓</i>No Google account connection, no setup call, no contract</div>
+      </div>
+      <blockquote class="auth-aside-quote">
+        “The audit found $800/month being wasted on irrelevant keywords. Paid for itself 20× in month one.”
+        <cite>Marcus T. — Plumber, Toronto</cite>
+      </blockquote>
+    </div>
+    <div style="font-size:12px;color:rgba(255,255,255,.32)">© 2026 AdsGrader</div>
+  </aside>
+
+  <div class="auth-main">
+    <div class="auth-box">
+      <div class="auth-logo">
+        <div class="auth-logo-mark">A</div>
+        <div class="auth-logo-text">AdsGrader</div>
+      </div>
+
+      <!-- TABS -->
+      <div class="auth-tabs" role="tablist" aria-label="Authentication">
+        <button class="auth-tab active" id="tab-signup" role="tab" aria-selected="true" aria-controls="signup-form" onclick="switchAuthTab('signup')">Create Account</button>
+        <button class="auth-tab" id="tab-login" role="tab" aria-selected="false" aria-controls="login-form" onclick="switchAuthTab('login')">Sign In</button>
+      </div>
+
+      <!-- TRIAL BANNER (signup only) -->
+      <div class="trial-banner" id="trial-banner">
+        <div class="trial-banner-icon" aria-hidden="true">🎁</div>
+        <div class="trial-banner-text">
+          <strong>7-day free trial — no charge today</strong>
+          <span>Full access to all 7 tools. Then just $29/month. Cancel anytime before your trial ends.</span>
+        </div>
+      </div>
+
+      <!-- GOOGLE BUTTON -->
+      <button class="btn-google" onclick="handleGoogleAuth()">
+        <svg class="google-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+        </svg>
+        Continue with Google
+      </button>
+
+      <div class="auth-divider">
+        <div class="auth-divider-line"></div>
+        <div class="auth-divider-text">or continue with email</div>
+        <div class="auth-divider-line"></div>
+      </div>
+
+      <!-- SIGNUP FORM -->
+      <div id="signup-form" role="tabpanel" aria-labelledby="tab-signup">
+        <div class="auth-form">
+          <div class="auth-name-row">
+            <div class="afield">
+              <label class="afield-label" for="auth-fname">First name</label>
+              <input class="auth-input" id="auth-fname" type="text" autocomplete="given-name" placeholder="Jordan">
+              <div class="afield-error" id="err-auth-fname" role="alert"></div>
+            </div>
+            <div class="afield">
+              <label class="afield-label" for="auth-lname">Last name</label>
+              <input class="auth-input" id="auth-lname" type="text" autocomplete="family-name" placeholder="Reyes">
+            </div>
+          </div>
+          <div class="afield">
+            <label class="afield-label" for="auth-email">Email address</label>
+            <input class="auth-input" id="auth-email" type="email" autocomplete="email" inputmode="email" placeholder="you@yourbusiness.com">
+            <div class="afield-error" id="err-auth-email" role="alert"></div>
+          </div>
+          <div class="afield">
+            <label class="afield-label" for="auth-company">Business name <span style="color:var(--ink4);font-weight:600">(optional)</span></label>
+            <input class="auth-input" id="auth-company" type="text" autocomplete="organization" placeholder="Mike's Plumbing">
+          </div>
+          <div class="afield">
+            <label class="afield-label" for="auth-password">Create password</label>
+            <div class="pw-wrap">
+              <input class="auth-input" id="auth-password" type="password" autocomplete="new-password" placeholder="At least 6 characters">
+              <button type="button" class="pw-toggle" onclick="togglePw('auth-password',this)" aria-label="Show password">Show</button>
+            </div>
+            <div class="afield-error" id="err-auth-password" role="alert"></div>
+          </div>
+        </div>
+        <button class="btn-auth-primary" id="signup-btn" onclick="handleSignup()">
+          Start My Free Trial →
+        </button>
+        <div class="auth-terms">
+          By signing up you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.<br>
+          No charge for 7 days. $29/month after trial.
+        </div>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div id="login-form" role="tabpanel" aria-labelledby="tab-login" style="display:none">
+        <div class="auth-form">
+          <div class="afield">
+            <label class="afield-label" for="login-email">Email address</label>
+            <input class="auth-input" id="login-email" type="email" autocomplete="email" inputmode="email" placeholder="you@yourbusiness.com">
+            <div class="afield-error" id="err-login-email" role="alert"></div>
+          </div>
+          <div class="afield">
+            <label class="afield-label" for="login-password">Password</label>
+            <div class="pw-wrap">
+              <input class="auth-input" id="login-password" type="password" autocomplete="current-password" placeholder="Your password">
+              <button type="button" class="pw-toggle" onclick="togglePw('login-password',this)" aria-label="Show password">Show</button>
+            </div>
+            <div class="afield-error" id="err-login-password" role="alert"></div>
+          </div>
+        </div>
+        <button class="btn-auth-primary" id="login-btn" onclick="handleLogin()">
+          Sign In to AdsGrader
+        </button>
+        <div class="auth-terms" style="margin-top:12px">
+          <a href="#">Forgot your password?</a>
+        </div>
+      </div>
+
+      <div class="auth-switch" id="auth-switch-text">
+        Already have an account? <span role="button" tabindex="0" onclick="switchAuthTab('login')">Sign in</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ STRIPE CHECKOUT MODAL ══════════════════ -->
+<div class="stripe-overlay" id="stripe-overlay">
+  <div class="stripe-modal">
+    <h2>Start Your Free Trial</h2>
+    <p>You're one step away from full access to all 7 Google Ads tools</p>
+    <div class="stripe-price-badge">
+      <div class="stripe-price-main">$29<span style="font-size:18px;font-weight:400;color:var(--ink3);font-family:var(--ff-body)">/month</span></div>
+      <div class="stripe-price-sub">after 7-day free trial</div>
+    </div>
+    <div class="stripe-trial-note">
+      ✓ No charge today · Cancel anytime
+    </div>
+    <button class="btn-stripe-checkout" onclick="goToStripe()">
+      Activate Free Trial →
+    </button>
+    <div class="stripe-secure">🔒 Secured by Stripe · 256-bit encryption</div>
+    <br>
+    <button class="btn-stripe-close" onclick="closeStripeModal()">Maybe later</button>
+  </div>
+</div>
+
+<!-- ══════════════════ LANDING ══════════════════ -->
+<div id="view-landing" class="view active">
+  <nav class="nav" id="landing-nav">
+    <div class="nav-inner">
+      <div class="nav-logo" role="button" tabindex="0" onclick="showLanding()"><div class="logo-mark">A</div>AdsGrader</div>
+      <div class="nav-links">
+        <a class="nav-link" href="#tools-section">Tools</a>
+        <a class="nav-link" href="#pricing-section">Pricing</a>
+      </div>
+      <div class="nav-actions">
+        <button class="btn-signin" onclick="showAuth('login')">Sign In</button>
+        <button class="btn-try" onclick="showAuth('signup')">Try Free →</button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-tag">✦ 7 Tools · 1 Subscription</div>
+      <h1 class="hero-title">The Google Ads toolkit small business <em>actually</em> needs</h1>
+      <p class="hero-body">Audit your account, scan your landing page, size up competitors, write better ads and build full campaigns — all powered by AI. No agency required.</p>
+      <div class="hero-ctas">
+        <button class="btn-main" onclick="showAuth('signup')">Start Free — No Card Needed →</button>
+        <button class="btn-outline" onclick="document.getElementById('tools-section').scrollIntoView({behavior:'smooth'})">See All Tools</button>
+      </div>
+      <div class="hero-proof">
+        <div class="proof-chip"><div class="proof-dot"></div>7-day free trial</div>
+        <div class="proof-chip"><div class="proof-dot"></div>Cancel anytime</div>
+        <div class="proof-chip"><div class="proof-dot"></div>No Google login needed</div>
+      </div>
+    </div>
+    <div class="hero-right" id="hero-right-desktop" aria-hidden="true">
+      <div class="hero-mock">
+        <div class="hero-mock-bar">
+          <span class="hmb-dot"></span><span class="hmb-dot"></span><span class="hmb-dot"></span>
+          <span class="hmb-title">Account Audit</span>
+        </div>
+        <div class="hero-mock-body">
+          <div class="hm-score">
+            <div class="hm-ring"><span>62</span></div>
+            <div class="hm-score-txt">
+              <strong>Needs Work</strong>
+              <span>~$640/mo going to searches that will never convert.</span>
+            </div>
+          </div>
+          <div class="hm-row">No negative keyword list<span class="hm-pill bad">Critical</span></div>
+          <div class="hm-row">Budget exhausted by 1:40pm<span class="hm-pill bad">Critical</span></div>
+          <div class="hm-row">Broad match on 11 of 14 keywords<span class="hm-pill warn">Review</span></div>
+          <div class="hm-row">Call extensions missing<span class="hm-pill warn">Review</span></div>
+          <div class="hm-row">Conversion tracking verified<span class="hm-pill good">Good</span></div>
+        </div>
+        <div class="hero-mock-foot">✦ Generated in 18 seconds — with a step-by-step fix plan</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOOL PREVIEW LIST -->
+  <div class="tools-preview">
+    <div class="tools-preview-inner">
+      <div class="tools-preview-label">What's included</div>
+      <div class="tool-preview-card">
+        <div class="tpc-icon tpc-o" aria-hidden="true">🔍</div>
+        <div class="tpc-info">
+          <div class="tpc-name">Account Auditor</div>
+          <div class="tpc-desc">Score your account, find what's wasting budget</div>
+        </div>
+        <div class="tpc-badge">AI</div>
+      </div>
+      <div class="tool-preview-card">
+        <div class="tpc-icon tpc-g" aria-hidden="true">🌐</div>
+        <div class="tpc-info">
+          <div class="tpc-name">Website Scanner</div>
+          <div class="tpc-desc">Audit your landing page for Google Ads readiness</div>
+        </div>
+        <div class="tpc-badge new">New</div>
+      </div>
+      <div class="tool-preview-card">
+        <div class="tpc-icon tpc-p" aria-hidden="true">🕵️</div>
+        <div class="tpc-info">
+          <div class="tpc-name">Competitor Intelligence</div>
+          <div class="tpc-desc">See exactly what competitors do in your market</div>
+        </div>
+        <div class="tpc-badge new">New</div>
+      </div>
+      <div class="tool-preview-card">
+        <div class="tpc-icon tpc-b" aria-hidden="true">📊</div>
+        <div class="tpc-info">
+          <div class="tpc-name">Industry Insights</div>
+          <div class="tpc-desc">Benchmarks, seasonality &amp; strategy for your trade</div>
+        </div>
+        <div class="tpc-badge new">New</div>
+      </div>
+      <div class="tool-preview-card">
+        <div class="tpc-icon tpc-b" aria-hidden="true">✍️</div>
+        <div class="tpc-info">
+          <div class="tpc-name">Ad Copy Generator</div>
+          <div class="tpc-desc">RSA-ready headlines &amp; descriptions that convert</div>
+        </div>
+        <div class="tpc-badge">AI</div>
+      </div>
+      <div class="tool-preview-card">
+        <div class="tpc-icon tpc-g" aria-hidden="true">🔑</div>
+        <div class="tpc-info">
+          <div class="tpc-name">Keyword Research</div>
+          <div class="tpc-desc">Match types, negatives &amp; bid strategy</div>
+        </div>
+        <div class="tpc-badge">AI</div>
+      </div>
+      <div class="tool-preview-card">
+        <div class="tpc-icon tpc-p" aria-hidden="true">🚀</div>
+        <div class="tpc-info">
+          <div class="tpc-name">Campaign Builder</div>
+          <div class="tpc-desc">Full structure: ad groups, keywords &amp; copy</div>
+        </div>
+        <div class="tpc-badge">AI</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-strip">
+    <div class="stat-item"><div class="stat-num">43%</div><div class="stat-label">avg CPA reduction</div></div>
+    <div class="stat-item"><div class="stat-num">$620</div><div class="stat-label">avg waste recovered/mo</div></div>
+    <div class="stat-item"><div class="stat-num">4 min</div><div class="stat-label">to your first audit</div></div>
+    <div class="stat-item"><div class="stat-num">$29</div><div class="stat-label">per month, all 7 tools</div></div>
+  </div>
+
+  <!-- TOOLS DETAIL -->
+  <div class="section" id="tools-section">
+    <div class="sec-label">// The Toolkit</div>
+    <h2 class="sec-title">Seven tools.<br>One price.</h2>
+    <p class="sec-sub">Everything to run profitable Google Ads yourself — without an agency.</p>
+    <div class="tools-grid-desktop">
+      <div class="tool-detail-card flagship">
+        <div class="tdc-header">
+          <div class="tdc-icon tdc-o" aria-hidden="true">🔍</div>
+          <div class="tdc-info"><h3>Account Auditor</h3><p>Describe your setup, get a full professional audit with score, issues and fixes in 60 seconds.</p></div>
+        </div>
+        <div class="tdc-feats">
+          <div class="tdc-feat">Account health score (0–100)</div>
+          <div class="tdc-feat">Critical issues ranked by cost impact</div>
+          <div class="tdc-feat">Plain English fix instructions</div>
+          <div class="tdc-feat">Estimated monthly waste calculation</div>
+        </div>
+      </div>
+      <div class="tool-detail-card">
+        <div class="tdc-header">
+          <div class="tdc-icon tdc-g" aria-hidden="true">🌐</div>
+          <div class="tdc-info"><h3>Website Scanner</h3><p>Your ads are only as good as the page they land on. Find what's killing your conversion rate.</p></div>
+        </div>
+        <div class="tdc-feats">
+          <div class="tdc-feat">Landing page conversion readiness score</div>
+          <div class="tdc-feat">Trust, speed &amp; mobile friction points</div>
+          <div class="tdc-feat">Message-match against your ad copy</div>
+          <div class="tdc-feat">Prioritised fix list you can hand to a dev</div>
+        </div>
+      </div>
+      <div class="tool-detail-card">
+        <div class="tdc-header">
+          <div class="tdc-icon tdc-p" aria-hidden="true">🕵️</div>
+          <div class="tdc-info"><h3>Competitor Intelligence</h3><p>See how the other bidders in your postcode position, price and pitch — then beat them.</p></div>
+        </div>
+        <div class="tdc-feats">
+          <div class="tdc-feat">Competitor positioning &amp; offer breakdown</div>
+          <div class="tdc-feat">Gaps you can own in your market</div>
+          <div class="tdc-feat">Angle recommendations for your ads</div>
+          <div class="tdc-feat">Realistic bid expectations for your area</div>
+        </div>
+      </div>
+      <div class="tool-detail-card">
+        <div class="tdc-header">
+          <div class="tdc-icon tdc-b" aria-hidden="true">📊</div>
+          <div class="tdc-info"><h3>Industry Insights</h3><p>Know what "good" looks like in your trade before you judge your own numbers.</p></div>
+        </div>
+        <div class="tdc-feats">
+          <div class="tdc-feat">CPC, CTR &amp; CPA benchmarks for your industry</div>
+          <div class="tdc-feat">Highest-intent keyword themes</div>
+          <div class="tdc-feat">Strategy tuned to your budget</div>
+          <div class="tdc-feat">Seasonal demand calendar</div>
+        </div>
+      </div>
+      <div class="tool-detail-card">
+        <div class="tdc-header">
+          <div class="tdc-icon tdc-b" aria-hidden="true">✍️</div>
+          <div class="tdc-info"><h3>Ad Copy Generator</h3><p>AI writes multiple headline &amp; description variants with character limits enforced automatically.</p></div>
+        </div>
+        <div class="tdc-feats">
+          <div class="tdc-feat">Up to 7 RSA-ready variants per run</div>
+          <div class="tdc-feat">Google 30/90 char limits enforced</div>
+          <div class="tdc-feat">Multiple psychological angles tested</div>
+          <div class="tdc-feat">One-tap copy to clipboard</div>
+        </div>
+      </div>
+      <div class="tool-detail-card">
+        <div class="tdc-header">
+          <div class="tdc-icon tdc-g" aria-hidden="true">🔑</div>
+          <div class="tdc-info"><h3>Keyword Research</h3><p>Get exact, phrase &amp; broad match keywords plus a negative list — all organised for your business.</p></div>
+        </div>
+        <div class="tdc-feats">
+          <div class="tdc-feat">Organised by match type &amp; intent</div>
+          <div class="tdc-feat">Negative keyword list included</div>
+          <div class="tdc-feat">Bid strategy recommendations</div>
+          <div class="tdc-feat">Ad group structure suggestions</div>
+        </div>
+      </div>
+      <div class="tool-detail-card">
+        <div class="tdc-header">
+          <div class="tdc-icon tdc-p" aria-hidden="true">🚀</div>
+          <div class="tdc-info"><h3>Campaign Builder</h3><p>Tell the AI your business — it builds a complete campaign with ad groups, keywords &amp; copy.</p></div>
+        </div>
+        <div class="tdc-feats">
+          <div class="tdc-feat">Full campaign structure blueprint</div>
+          <div class="tdc-feat">3–5 ad groups with keywords</div>
+          <div class="tdc-feat">Ad copy for every ad group</div>
+          <div class="tdc-feat">Budget &amp; bidding recommendations</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <div class="testi-band">
+    <div class="section">
+      <div class="sec-label">// Real Results</div>
+      <h2 class="sec-title">What business owners say</h2>
+      <p class="sec-sub">Small operators who fired the agency and kept the results.</p>
+      <div class="testi-grid-desktop">
+        <div class="testi">
+          <div class="testi-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <div class="testi-quote">“The audit found $800/month being wasted on irrelevant keywords. Fixed it in one afternoon. Paid for itself 20× in month one.”</div>
+          <div class="testi-by"><div class="testi-av" aria-hidden="true">M</div><div><div class="testi-name">Marcus T.</div><div class="testi-biz">Plumber · Toronto</div></div></div>
+        </div>
+        <div class="testi">
+          <div class="testi-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <div class="testi-quote">“Was paying an agency $1,500/month. Now I use AdsGrader and manage it myself. My CPA actually went down. Couldn't believe it.”</div>
+          <div class="testi-by"><div class="testi-av" aria-hidden="true">J</div><div><div class="testi-name">Jessica M.</div><div class="testi-biz">Dental clinic · Calgary</div></div></div>
+        </div>
+        <div class="testi">
+          <div class="testi-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <div class="testi-quote">“Campaign builder gave me a complete setup in 10 minutes. I just copied it into Google Ads. Calls started coming within 3 days.”</div>
+          <div class="testi-by"><div class="testi-av" aria-hidden="true">R</div><div><div class="testi-name">Ryan O.</div><div class="testi-biz">HVAC business · Vancouver</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRICING -->
+  <div class="pricing-section" id="pricing-section">
+    <div class="pricing-inner">
+      <div class="sec-label" style="color:rgba(255,255,255,.4);text-align:center">// Pricing</div>
+      <h2 class="pricing-sec-title">Less than one lost lead<br>pays for the month</h2>
+      <p class="pricing-sec-sub">All 7 tools. One flat price. No contracts.</p>
+      <div class="pricing-card-wrap">
+        <div class="plan-card hot">
+          <div class="hot-label">🔥 Most Popular</div>
+          <div class="plan-name-label">Pro — Everything Included</div>
+          <div class="plan-price-big"><sup>$</sup>29<span class="mo">/mo CAD</span></div>
+          <div class="plan-desc-text">Everything a small business needs to run profitable Google Ads — no agency required.</div>
+          <ul class="plan-feats">
+            <li><span class="ck">✓</span>Account Auditor (unlimited)</li>
+            <li><span class="ck">✓</span>Website Scanner</li>
+            <li><span class="ck">✓</span>Competitor Intelligence</li>
+            <li><span class="ck">✓</span>Industry Insights</li>
+            <li><span class="ck">✓</span>Ad Copy Generator (unlimited)</li>
+            <li><span class="ck">✓</span>Keyword Research (unlimited)</li>
+            <li><span class="ck">✓</span>Campaign Builder</li>
+          </ul>
+          <button class="btn-plan-hot" onclick="showAuth('signup')">Start 7-Day Free Trial →</button>
+        </div>
+      </div>
+      <p class="plan-note">🔒 7-day free trial · No credit card required · Cancel anytime</p>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <div class="cta-inner">
+      <h2 class="cta-title">Stop guessing.<br>Start <em style="font-style:italic;color:var(--accent)">winning.</em></h2>
+      <p class="cta-sub">Join hundreds of small business owners running smarter Google Ads — without an expensive agency.</p>
+      <button class="btn-main" style="max-width:340px;margin:0 auto" onclick="showAuth('signup')">Try AdsGrader Free →</button>
+      <p class="cta-note">No credit card · 7-day free trial · Cancel anytime</p>
+    </div>
+  </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo"><div class="logo-mark" style="width:26px;height:26px;font-size:12px;border-radius:7px">A</div>AdsGrader</div>
+      <div class="footer-links">
+        <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Contact</a><a href="#">Support</a>
+      </div>
+      <div class="footer-copy">© 2026 AdsGrader · Built for small business owners</div>
+    </div>
+  </footer>
+</div>
+
+
+<!-- ══════════════════ APP ══════════════════ -->
+<div id="view-app" class="view">
+  <header class="app-topbar">
+    <button class="app-logo-sm" onclick="closeApp()" aria-label="AdsGrader — back to home">
+      <span class="lm" aria-hidden="true">A</span>AdsGrader
+    </button>
+    <div class="app-user-row">
+      <span class="plan-chip">Pro Trial</span>
+      <div class="app-av" title="Your account">S</div>
+    </div>
+  </header>
+
+  <div class="app-scroll">
+    <!-- DESKTOP SIDEBAR (hidden on mobile) -->
+    <nav class="app-sidebar" id="desktop-sidebar" aria-label="Tools">
+      <div class="sidebar-section">Tools</div>
+      <button class="sidebar-item active" aria-current="page" onclick="switchTool('audit',this)"><span class="sidebar-item-icon" aria-hidden="true">🔍</span>Account Auditor</button>
+      <button class="sidebar-item" onclick="switchTool('website',this)"><span class="sidebar-item-icon" aria-hidden="true">🌐</span>Website Scanner</button>
+      <button class="sidebar-item" onclick="switchTool('competitor',this)"><span class="sidebar-item-icon" aria-hidden="true">🕵️</span>Competitor Intel</button>
+      <button class="sidebar-item" onclick="switchTool('industry',this)"><span class="sidebar-item-icon" aria-hidden="true">📊</span>Industry Insights</button>
+      <button class="sidebar-item" onclick="switchTool('copy',this)"><span class="sidebar-item-icon" aria-hidden="true">✍️</span>Ad Copy Generator</button>
+      <button class="sidebar-item" onclick="switchTool('keywords',this)"><span class="sidebar-item-icon" aria-hidden="true">🔑</span>Keyword Research</button>
+      <button class="sidebar-item" onclick="switchTool('campaign',this)"><span class="sidebar-item-icon" aria-hidden="true">🚀</span>Campaign Builder</button>
+      <div class="sidebar-section">Account</div>
+      <button class="sidebar-item" onclick="closeApp()"><span class="sidebar-item-icon" aria-hidden="true">🏠</span>Back to Home</button>
+      <div class="sidebar-upgrade">
+        <div class="upgrade-box">
+          <strong>⚡ Pro Trial Active</strong>
+          <p>6 days left. Upgrade to keep all tools.</p>
+          <button>Upgrade — $29/mo</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="app-main-area">
+
+      <!-- ── AUDIT ── -->
+      <div id="tool-audit" class="tool-panel active">
+        <div class="panel-header">
+          <div class="panel-icon" aria-hidden="true">🔍</div>
+          <div class="panel-heading">
+            <h1 class="panel-title">Account Auditor</h1>
+            <p class="panel-sub">Describe your setup — get a full AI diagnosis with prioritized fixes</p>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="app-card">
+            <div class="app-card-head"><div class="app-card-title">Your Account Details</div></div>
+            <div class="app-card-body">
+              <div class="fg"><label class="fl" for="a-ind">Industry / Business</label><input class="fi" id="a-ind" placeholder="e.g. Plumbing, Dental, HVAC"></div>
+              <div class="fg"><label class="fl" for="a-loc">Location Targeted</label><input class="fi" id="a-loc" placeholder="e.g. Toronto, GTA"></div>
+              <div class="f-two">
+                <div class="fg"><label class="fl" for="a-bud">Monthly Budget</label>
+                  <select class="fs" id="a-bud">
+                    <option value="">Select...</option>
+                    <option>Under $500/mo</option><option>$500–$1,500/mo</option>
+                    <option>$1,500–$3,000/mo</option><option>$3,000–$7,500/mo</option><option>$7,500+/mo</option>
+                  </select>
+                </div>
+                <div class="fg"><label class="fl" for="a-goal">Primary Goal</label>
+                  <select class="fs" id="a-goal">
+                    <option value="">Select...</option>
+                    <option>Phone calls / leads</option><option>Online sales</option>
+                    <option>Appointment bookings</option>
+                  </select>
+                </div>
+              </div>
+              <div class="fg"><label class="fl" for="a-camp">Campaign Types Running</label><input class="fi" id="a-camp" placeholder="e.g. Search, Display, Performance Max"></div>
+              <div class="fg"><label class="fl" for="a-prob">What's Not Working? Be Specific.</label>
+                <textarea class="ft" id="a-prob" placeholder="e.g. Spending $2K/month, CPA is $80 but want $30. Getting clicks but no calls. Budget runs out by noon. Think I'm showing for wrong searches..."></textarea>
+              </div>
+              <button class="btn-run" id="audit-btn" onclick="runAudit()"><span class="btn-spin" aria-hidden="true"></span><span class="btn-label">Run AI Audit</span></button>
+            </div>
+          </div>
+          <div class="app-card">
+            <div class="app-card-head">
+              <div class="app-card-title">Audit Report</div>
+              <span id="audit-badge" style="display:none;font-size:12px;color:var(--accent)">Analyzing...</span>
+            </div>
+            <div class="app-card-body">
+              <div id="audit-score-area"></div>
+              <div id="audit-tabs-area" style="display:none">
+                <div class="rtabs">
+                  <div class="rtab active" onclick="switchTab(this,'at-critical')">🔴 Critical</div>
+                  <div class="rtab" onclick="switchTab(this,'at-wins')">🟢 Quick Wins</div>
+                  <div class="rtab" onclick="switchTab(this,'at-plan')">📋 Action Plan</div>
+                </div>
+                <div id="at-critical" class="rtab-pane active output-box show"></div>
+                <div id="at-wins" class="rtab-pane output-box show"></div>
+                <div id="at-plan" class="rtab-pane output-box show"></div>
+              </div>
+              <div id="audit-loading" class="loading-block" role="status" aria-live="polite">
+                <div class="spinner" aria-hidden="true"></div>
+                <div class="loading-text">Auditing your account against 40+ best practices...</div>
+                <div class="skel" aria-hidden="true">
+                  <div class="skel-line tall"></div>
+                  <div class="skel-line w40"></div>
+                  <div class="skel-line"></div>
+                  <div class="skel-line w80"></div>
+                  <div class="skel-line w60"></div>
+                  <div class="skel-line"></div>
+                  <div class="skel-line w80"></div>
+                </div>
+              </div>
+              <div id="audit-placeholder" class="placeholder">
+                <div class="placeholder-icon" aria-hidden="true">🔍</div>
+                <strong>Your audit lands here</strong>
+                <p>Fill in your account details on the left and run the audit.</p>
+                <div class="ph-steps">
+                  <div class="ph-step"><b>1</b>Health score out of 100</div>
+                  <div class="ph-step"><b>2</b>Critical issues ranked by what they cost you</div>
+                  <div class="ph-step"><b>3</b>A step-by-step fix plan</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── WEBSITE SCANNER ── -->
+      <div id="tool-website" class="tool-panel">
+        <div class="panel-header">
+          <div class="panel-icon" aria-hidden="true">🌐</div>
+          <div class="panel-heading">
+            <h1 class="panel-title">Website Scanner</h1>
+            <p class="panel-sub">Paste your website URL — AI scans your landing page and gives a full Google Ads readiness audit</p>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="app-card">
+            <div class="app-card-head"><div class="app-card-title">Website Details</div></div>
+            <div class="app-card-body">
+              <div class="fg"><label class="fl" for="ws-url">Your Website URL</label><input class="fi" id="ws-url" placeholder="e.g. https://mikesplumbing.ca"></div>
+              <div class="fg"><label class="fl" for="ws-biz">Business Type</label><input class="fi" id="ws-biz" placeholder="e.g. Emergency Plumber, Dental Clinic, HVAC"></div>
+              <div class="fg"><label class="fl" for="ws-loc">Location</label><input class="fi" id="ws-loc" placeholder="e.g. Toronto, Scarborough, GTA"></div>
+              <div class="fg"><label class="fl" for="ws-goal">What are you advertising?</label><input class="fi" id="ws-goal" placeholder="e.g. Emergency plumbing calls, dental appointments"></div>
+              <div class="fg"><label class="fl" for="ws-bud">Monthly Ad Budget</label>
+                <select class="fs" id="ws-bud">
+                  <option value="">Select...</option>
+                  <option>Under $500/mo</option><option>$500–$1,500/mo</option>
+                  <option>$1,500–$3,000/mo</option><option>$3,000–$7,500/mo</option><option>$7,500+/mo</option>
+                </select>
+              </div>
+              <div class="fg"><label class="fl" for="ws-prob">Current Problems (optional)</label>
+                <textarea class="ft" style="min-height:70px" id="ws-prob" placeholder="e.g. Getting clicks but no calls, high bounce rate, low conversion rate..."></textarea>
+              </div>
+              <button class="btn-run" id="ws-btn" onclick="runWebsiteScan()"><span class="btn-spin" aria-hidden="true"></span><span class="btn-label">Scan My Website</span></button>
+            </div>
+          </div>
+          <div class="app-card">
+            <div class="app-card-head">
+              <div class="app-card-title">Website Audit Report</div>
+              <span id="ws-badge" style="display:none;font-size:12px;color:var(--accent)">Scanning...</span>
+            </div>
+            <div class="app-card-body">
+              <div id="ws-loading" class="loading-block" role="status" aria-live="polite">
+                <div class="spinner" aria-hidden="true"></div>
+                <div class="loading-text">Analyzing your website for Google Ads readiness...</div>
+                <div class="skel" aria-hidden="true">
+                  <div class="skel-line tall"></div>
+                  <div class="skel-line w40"></div>
+                  <div class="skel-line"></div>
+                  <div class="skel-line w80"></div>
+                  <div class="skel-line w60"></div>
+                  <div class="skel-line"></div>
+                  <div class="skel-line w80"></div>
+                </div>
+              </div>
+              <div id="ws-placeholder" class="placeholder">
+                <div class="placeholder-icon" aria-hidden="true">🌐</div>
+                <strong>Your website report lands here</strong>
+                <p>Add your URL and business details to scan your landing page.</p>
+                <div class="ph-steps">
+                  <div class="ph-step"><b>1</b>Conversion readiness score</div>
+                  <div class="ph-step"><b>2</b>Trust, speed and mobile friction points</div>
+                  <div class="ph-step"><b>3</b>Specific fixes to get more calls</div>
+                </div>
+              </div>
+              <div id="ws-output" class="output-box"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── COMPETITOR INTEL ── -->
+      <div id="tool-competitor" class="tool-panel">
+        <div class="panel-header">
+          <div class="panel-icon" aria-hidden="true">🕵️</div>
+          <div class="panel-heading">
+            <h1 class="panel-title">Competitor Intelligence</h1>
+            <p class="panel-sub">See exactly what your competitors are doing with Google Ads — and how to beat them</p>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="app-card">
+            <div class="app-card-head"><div class="app-card-title">Your Market</div></div>
+            <div class="app-card-body">
+              <div class="fg"><label class="fl" for="ci-biz">Your Business Type</label><input class="fi" id="ci-biz" placeholder="e.g. Emergency Plumber, Dental Clinic, HVAC"></div>
+              <div class="fg"><label class="fl" for="ci-loc">Your City / Area</label><input class="fi" id="ci-loc" placeholder="e.g. Toronto, Scarborough, GTA"></div>
+              <div class="fg"><label class="fl" for="ci-svc">Your Main Service</label><input class="fi" id="ci-svc" placeholder="e.g. Emergency plumbing, teeth whitening, furnace repair"></div>
+              <div class="fg"><label class="fl" for="ci-comp">Competitor Names or Websites (optional)</label>
+                <textarea class="ft" style="min-height:70px" id="ci-comp" placeholder="e.g. AcePlumbing.ca, TorontoPlumbers.com&#10;(Leave blank if you don't know — AI will research your market)"></textarea>
+              </div>
+              <div class="fg"><label class="fl" for="ci-bud">Your Monthly Ad Budget</label><input class="fi" id="ci-bud" placeholder="e.g. $1,500/month"></div>
+              <div class="fg"><label class="fl" for="ci-focus">What do you want to find out?</label>
+                <select class="fs" id="ci-focus">
+                  <option>What keywords competitors are targeting</option>
+                  <option>What ad copy angles they're using</option>
+                  <option>What offers/promotions they're running</option>
+                  <option>Full competitive strategy & how to beat them</option>
+                </select>
+              </div>
+              <button class="btn-run" id="ci-btn" onclick="runCompetitorIntel()"><span class="btn-spin" aria-hidden="true"></span><span class="btn-label">Analyze Competitors</span></button>
+            </div>
+          </div>
+          <div class="app-card">
+            <div class="app-card-head">
+              <div class="app-card-title">Competitor Intelligence Report</div>
+              <span id="ci-badge" style="display:none;font-size:12px;color:var(--accent)">Researching...</span>
+            </div>
+            <div class="app-card-body">
+              <div id="ci-loading" class="loading-block" role="status" aria-live="polite">
+                <div class="spinner" aria-hidden="true"></div>
+                <div class="loading-text">Researching your competitors and market...</div>
+                <div class="skel" aria-hidden="true">
+                  <div class="skel-line tall"></div>
+                  <div class="skel-line w40"></div>
+                  <div class="skel-line"></div>
+                  <div class="skel-line w80"></div>
+                  <div class="skel-line w60"></div>
+                  <div class="skel-line"></div>
+                  <div class="skel-line w80"></div>
+                </div>
+              </div>
+              <div id="ci-placeholder" class="placeholder">
+                <div class="placeholder-icon" aria-hidden="true">🕵️</div>
+                <strong>Your competitor breakdown lands here</strong>
+                <p>Tell us your trade and city — we research the market for you.</p>
+                <div class="ph-steps">
+                  <div class="ph-step"><b>1</b>What rivals lead with in their ads</div>
+                  <div class="ph-step"><b>2</b>Gaps you can own</div>
+                  <div class="ph-step"><b>3</b>How to outbid and outmessage them</div>
+                </div>
+              </div>
+              <div id="ci-output" class="output-box"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── INDUSTRY INSIGHTS ── -->
+      <div id="tool-industry" class="tool-panel">
+        <div class="panel-header">
+          <div class="panel-icon" aria-hidden="true">📊</div>
+          <div class="panel-heading">
+            <h1 class="panel-title">Industry Insights</h1>
+            <p class="panel-sub">Get deep Google Ads benchmarks, trends and strategies specific to your industry and location</p>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="app-card">
+            <div class="app-card-head"><div class="app-card-title">Your Industry</div></div>
+            <div class="app-card-body">
+              <div class="fg"><label class="fl" for="ii-ind">Industry / Business Type</label>
+                <select class="fs" id="ii-ind">
+                  <option value="">Select your industry...</option>
+                  <optgroup label="Home Services">
+                    <option>Plumbing</option>
+                    <option>HVAC / Heating & Cooling</option>
+                    <option>Electrical</option>
+                    <option>Roofing</option>
+                    <option>Landscaping / Lawn Care</option>
+                    <option>Cleaning Services</option>
+                    <option>Pest Control</option>
+                    <option>Moving Services</option>
+                  </optgroup>
+                  <optgroup label="Healthcare">
+                    <option>Dental Clinic</option>
+                    <option>Optometry / Eye Care</option>
+                    <option>Chiropractic</option>
+                    <option>Physiotherapy</option>
+                    <option>Medical Clinic</option>
+                    <option>Mental Health / Therapy</option>
+                  </optgroup>
+                  <optgroup label="Legal & Finance">
+                    <option>Personal Injury Law</option>
+                    <option>Immigration Law</option>
+                    <option>Family Law</option>
+                    <option>Accounting / Bookkeeping</option>
+                    <option>Mortgage Broker</option>
+                    <option>Insurance</option>
+                  </optgroup>
+                  <optgroup label="Real Estate">
+                    <option>Real Estate Agent</option>
+                    <option>Property Management</option>
+                    <option>Home Builder / Developer</option>
+                  </optgroup>
+                  <optgroup label="Auto">
+                    <option>Auto Repair / Mechanic</option>
+                    <option>Auto Detailing</option>
+                    <option>Towing Service</option>
+                    <option>Car Dealership</option>
+                  </optgroup>
+                  <optgroup label="Other">
+                    <option>Restaurant / Food</option>
+                    <option>Fitness / Gym</option>
+                    <option>Education / Tutoring</option>
+                    <option>E-commerce</option>
+                    <option>Other (specify below)</option>
+                  </optgroup>
+                </select>
+              </div>
+              <div class="fg"><label class="fl" for="ii-custom">Custom Industry (if not listed above)</label>
+                <input class="fi" id="ii-custom" placeholder="e.g. Immigration Consultant, Wedding Photography...">
+              </div>
+              <div class="fg"><label class="fl" for="ii-loc">Your Location</label>
+                <input class="fi" id="ii-loc" placeholder="e.g. Toronto, Scarborough, Ontario, Canada">
+              </div>
+              <div class="fg"><label class="fl" for="ii-bud">Monthly Ad Budget</label>
+                <select class="fs" id="ii-bud">
+                  <option value="">Select range...</option>
+                  <option>Under $500/mo</option>
+                  <option>$500–$1,500/mo</option>
+                  <option>$1,500–$3,000/mo</option>
+                  <option>$3,000–$7,500/mo</option>
+                  <option>$7,500+/mo</option>
+                </select>
+              </div>
+              <div class="fg"><label class="fl" for="ii-focus">What do you want to know?</label>
+                <select class="fs" id="ii-focus">
+                  <option>Full industry benchmarks & strategy guide</option>
+                  <option>Average CPC & CPA benchmarks for my industry</option>
+                  <option>Best keywords for my industry</option>
+                  <option>Seasonal trends & best times to advertise</option>
+                  <option>What ad copy works best in my industry</option>
+                  <option>How to reduce wasted spend in my industry</option>
+                </select>
+              </div>
+              <div class="fg"><label class="fl" for="ii-challenge">Current Biggest Challenge</label>
+                <textarea class="ft" style="min-height:70px" id="ii-challenge" placeholder="e.g. CPA too high, too much competition, seasonal slowdowns, low quality leads..."></textarea>
+              </div>
+              <button class="btn-run" id="ii-btn" onclick="runIndustryInsights()"><span class="btn-spin" aria-hidden="true"></span><span class="btn-label">Get Industry Insights</span></button>
+            </div>
+          </div>
+          <div class="app-card">
+            <div class="app-card-head">
+              <div class="app-card-title">Industry Intelligence Report</div>
+              <span id="ii-badge" style="display:none;font-size:12px;color:var(--accent)">Researching...</span>
+            </div>
+            <div class="app-card-body">
+              <div id="ii-loading" class="loading-block" role="status" aria-live="polite">
+                <div class="spinner" aria-hidden="true"></div>
+                <div class="loading-text">Compiling industry data and benchmarks...</div>
+                <div class="skel" aria-hidden="true">
+                  <div class="skel-line tall"></div>
+                  <div class="skel-line w40"></div>
+                  <div class="skel-line"></div>
+                  <div class="skel-line w80"></div>
+                  <div class="skel-line w60"></div>
+                  <div class="skel-line"></div>
+                  <div class="skel-line w80"></div>
+                </div>
+              </div>
+              <div id="ii-placeholder" class="placeholder">
+                <div class="placeholder-icon" aria-hidden="true">📊</div>
+                <strong>Your industry report lands here</strong>
+                <p>Pick your industry and location to see what "good" looks like.</p>
+                <div class="ph-steps">
+                  <div class="ph-step"><b>1</b>CPC, CTR and CPA benchmarks</div>
+                  <div class="ph-step"><b>2</b>Top keyword themes</div>
+                  <div class="ph-step"><b>3</b>Seasonal demand calendar</div>
+                </div>
+              </div>
+              <div id="ii-tabs-area" style="display:none">
+                <div class="rtabs">
+                  <div class="rtab active" onclick="switchTab(this,'ii-benchmarks')">📈 Benchmarks</div>
+                  <div class="rtab" onclick="switchTab(this,'ii-keywords')">🔑 Keywords</div>
+                  <div class="rtab" onclick="switchTab(this,'ii-strategy')">🎯 Strategy</div>
+                  <div class="rtab" onclick="switchTab(this,'ii-seasonal')">📅 Seasonal</div>
+                </div>
+                <div id="ii-benchmarks" class="rtab-pane active output-box show"></div>
+                <div id="ii-keywords" class="rtab-pane output-box show"></div>
+                <div id="ii-strategy" class="rtab-pane output-box show"></div>
+                <div id="ii-seasonal" class="rtab-pane output-box show"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── AD COPY ── -->
+      <div id="tool-copy" class="tool-panel">
+        <div class="panel-header">
+          <div class="panel-icon" aria-hidden="true">✍️</div>
+          <div class="panel-heading">
+            <h1 class="panel-title">Ad Copy Generator</h1>
+            <p class="panel-sub">Generate RSA-optimized variants — character limits enforced, ready to paste</p>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="app-card">
+            <div class="app-card-head"><div class="app-card-title">Ad Settings</div></div>
+            <div class="app-card-body">
+              <div class="f-two">
+                <div class="fg"><label class="fl" for="c-biz">Business / Service</label><input class="fi" id="c-biz" placeholder="e.g. Emergency Plumbing"></div>
+                <div class="fg"><label class="fl" for="c-kw">Target Keyword</label><input class="fi" id="c-kw" placeholder="e.g. 24 hour plumber"></div>
+              </div>
+              <div class="fg"><label class="fl" for="c-usp">Unique Selling Points</label>
+                <textarea class="ft" style="min-height:80px" id="c-usp" placeholder="e.g. 24/7, licensed, 30-min response, upfront pricing, 200+ reviews"></textarea>
+              </div>
+              <div class="f-two">
+                <div class="fg"><label class="fl" for="c-loc">Location</label><input class="fi" id="c-loc" placeholder="e.g. Toronto"></div>
+                <div class="fg"><label class="fl" for="c-cta">Call to Action</label>
+                  <select class="fs" id="c-cta">
+                    <option>Call Now</option><option>Get a Free Quote</option>
+                    <option>Book Online</option><option>Get Started Today</option>
+                  </select>
+                </div>
+              </div>
+              <div class="fg"><label class="fl" for="c-num">Variants to Generate</label>
+                <select class="fs" id="c-num">
+                  <option value="3">3 variants</option>
+                  <option value="5" selected>5 variants</option>
+                  <option value="7">7 variants</option>
+                </select>
+              </div>
+              <button class="btn-run" id="copy-btn" onclick="runCopy()"><span class="btn-spin" aria-hidden="true"></span><span class="btn-label">Generate Ad Copy</span></button>
+            </div>
+          </div>
+          <div class="app-card">
+            <div class="app-card-head">
+              <div class="app-card-title">Generated Variants</div>
+              <span id="copy-badge" style="display:none;font-size:12px;color:var(--accent)">Writing...</span>
+            </div>
+            <div class="app-card-body" id="copy-output-area">
+              <div id="copy-loading" class="loading-block" role="status" aria-live="polite">
+                <div class="spinner" aria-hidden="true"></div>
+                <div class="loading-text">Writing high-converting ad variants...</div>
+                <div class="skel" aria-hidden="true">
+                  <div class="skel-line tall"></div>
+                  <div class="skel-line w40"></div>
+                  <div class="skel-line"></div>
+                  <div class="skel-line w80"></div>
+                  <div class="skel-line w60"></div>
+                  <div class="skel-line"></div>
+                  <div class="skel-line w80"></div>
+                </div>
+              </div>
+              <div id="copy-placeholder" class="placeholder">
+                <div class="placeholder-icon" aria-hidden="true">✍️</div>
+                <strong>Your ad variants land here</strong>
+                <p>Enter your business details and generate RSA-ready copy.</p>
+                <div class="ph-steps">
+                  <div class="ph-step"><b>1</b>Headlines within 30 characters</div>
+                  <div class="ph-step"><b>2</b>Descriptions within 90 characters</div>
+                  <div class="ph-step"><b>3</b>One-tap copy to clipboard</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── KEYWORDS ── -->
+      <div id="tool-keywords" class="tool-panel">
+        <div class="panel-header">
+          <div class="panel-icon" aria-hidden="true">🔑</div>
+          <div class="panel-heading">
+            <h1 class="panel-title">Keyword Research</h1>
+            <p class="panel-sub">Complete keyword strategy with match types, negatives & bid guidance</p>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="app-card">
+            <div class="app-card-head"><div class="app-card-title">Research Settings</div></div>
+            <div class="app-card-body">
+              <div class="fg"><label class="fl" for="k-svc">Service / Product</label><input class="fi" id="k-svc" placeholder="e.g. emergency plumber, water heater repair"></div>
+              <div class="f-two">
+                <div class="fg"><label class="fl" for="k-loc">Location</label><input class="fi" id="k-loc" placeholder="e.g. Toronto, GTA"></div>
+                <div class="fg"><label class="fl" for="k-bud">Monthly Budget</label><input class="fi" id="k-bud" placeholder="e.g. $1,500/mo"></div>
+              </div>
+              <div class="fg"><label class="fl" for="k-goal">Campaign Goal</label>
+                <select class="fs" id="k-goal">
+                  <option>Lead Generation (Phone / Form)</option>
+                  <option>E-commerce / Sales</option>
+                  <option>Appointment Booking</option>
+                </select>
+              </div>
+              <div class="fg"><label class="fl" for="k-neg">Wasted Search Terms to Negate (optional)</label>
+                <textarea class="ft" style="min-height:80px" id="k-neg" placeholder="Paste irrelevant search terms from your search term report..."></textarea>
+              </div>
+              <button class="btn-run" id="kw-btn" onclick="runKeywords()"><span class="btn-spin" aria-hidden="true"></span><span class="btn-label">Research Keywords</span></button>
+            </div>
+          </div>
+          <div class="app-card">
+            <div class="app-card-head">
+              <div class="app-card-title">Keyword Strategy</div>
+              <span id="kw-badge" style="display:none;font-size:12px;color:var(--accent)">Researching...</span>
+            </div>
+            <div class="app-card-body">
+              <div id="kw-loading" class="loading-block" role="status" aria-live="polite">
+                <div class="spinner" aria-hidden="true"></div>
+                <div class="loading-text">Building your keyword strategy...</div>
+                <div class="skel" aria-hidden="true">
+                  <div class="skel-line tall"></div>
+                  <div class="skel-line w40"></div>
+                  <div class="skel-line"></div>
+                  <div class="skel-line w80"></div>
+                  <div class="skel-line w60"></div>
+                  <div class="skel-line"></div>
+                  <div class="skel-line w80"></div>
+                </div>
+              </div>
+              <div id="kw-placeholder" class="placeholder">
+                <div class="placeholder-icon" aria-hidden="true">🔑</div>
+                <strong>Your keyword plan lands here</strong>
+                <p>Enter your service and location to build a full strategy.</p>
+                <div class="ph-steps">
+                  <div class="ph-step"><b>1</b>Exact, phrase and broad match lists</div>
+                  <div class="ph-step"><b>2</b>Negative keywords to add today</div>
+                  <div class="ph-step"><b>3</b>Bid and ad group guidance</div>
+                </div>
+              </div>
+              <div id="kw-output" class="output-box"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── CAMPAIGN BUILDER ── -->
+      <div id="tool-campaign" class="tool-panel">
+        <div class="panel-header">
+          <div class="panel-icon" aria-hidden="true">🚀</div>
+          <div class="panel-heading">
+            <h1 class="panel-title">Campaign Builder</h1>
+            <p class="panel-sub">Build a complete Google Ads campaign — ad groups, keywords & copy — ready to implement</p>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="app-card">
+            <div class="app-card-head"><div class="app-card-title">Business Details</div></div>
+            <div class="app-card-body">
+              <div class="f-two">
+                <div class="fg"><label class="fl" for="cb-name">Business Name</label><input class="fi" id="cb-name" placeholder="e.g. Mike's Plumbing"></div>
+                <div class="fg"><label class="fl" for="cb-loc">Location</label><input class="fi" id="cb-loc" placeholder="e.g. Toronto, GTA"></div>
+              </div>
+              <div class="f-two">
+                <div class="fg"><label class="fl" for="cb-bud">Monthly Budget</label><input class="fi" id="cb-bud" placeholder="e.g. $2,000/mo"></div>
+                <div class="fg"><label class="fl" for="cb-goal">Primary Goal</label>
+                  <select class="fs" id="cb-goal">
+                    <option>Phone calls / leads</option>
+                    <option>Online bookings</option>
+                    <option>Contact form submissions</option>
+                  </select>
+                </div>
+              </div>
+              <div class="fg"><label class="fl" for="cb-svcs">Key Services to Advertise</label>
+                <textarea class="ft" style="min-height:80px" id="cb-svcs" placeholder="e.g. Emergency plumbing, drain cleaning, water heater, burst pipes, leaky faucets"></textarea>
+              </div>
+              <div class="fg"><label class="fl" for="cb-usps">Unique Selling Points</label>
+                <textarea class="ft" style="min-height:80px" id="cb-usps" placeholder="e.g. 24/7, licensed & insured, 30-min response, upfront pricing, 200+ 5-star reviews"></textarea>
+              </div>
+              <button class="btn-run" id="cb-btn" onclick="runCampaign()"><span class="btn-spin" aria-hidden="true"></span><span class="btn-label">Build My Campaign</span></button>
+            </div>
+          </div>
+          <div class="app-card">
+            <div class="app-card-head">
+              <div class="app-card-title">Campaign Blueprint</div>
+              <span id="cb-badge" style="display:none;font-size:12px;color:var(--accent)">Building...</span>
+            </div>
+            <div class="app-card-body">
+              <div id="cb-loading" class="loading-block" role="status" aria-live="polite">
+                <div class="spinner" aria-hidden="true"></div>
+                <div class="loading-text">Building your complete campaign structure...</div>
+                <div class="skel" aria-hidden="true">
+                  <div class="skel-line tall"></div>
+                  <div class="skel-line w40"></div>
+                  <div class="skel-line"></div>
+                  <div class="skel-line w80"></div>
+                  <div class="skel-line w60"></div>
+                  <div class="skel-line"></div>
+                  <div class="skel-line w80"></div>
+                </div>
+              </div>
+              <div id="cb-placeholder" class="placeholder">
+                <div class="placeholder-icon" aria-hidden="true">🚀</div>
+                <strong>Your campaign blueprint lands here</strong>
+                <p>Describe your business to get a ready-to-build campaign.</p>
+                <div class="ph-steps">
+                  <div class="ph-step"><b>1</b>3–5 ad groups with keywords</div>
+                  <div class="ph-step"><b>2</b>Ad copy for every ad group</div>
+                  <div class="ph-step"><b>3</b>Budget and bidding recommendations</div>
+                </div>
+              </div>
+              <div id="cb-output" class="output-box"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end app-main-area -->
+  </div><!-- end app-scroll -->
+
+  <!-- MOBILE BOTTOM TAB BAR -->
+  <nav class="tab-bar" id="tab-bar" aria-label="Tools">
+    <button class="tab-item active" aria-current="page" onclick="switchTool('audit',this)" id="tab-audit">
+      <span class="tab-icon" aria-hidden="true">🔍</span><span>Audit</span>
+    </button>
+    <button class="tab-item" onclick="switchTool('website',this)" id="tab-website">
+      <span class="tab-icon" aria-hidden="true">🌐</span><span>Site</span>
+    </button>
+    <button class="tab-item" onclick="switchTool('competitor',this)" id="tab-competitor">
+      <span class="tab-icon" aria-hidden="true">🕵️</span><span>Rivals</span>
+    </button>
+    <button class="tab-item" onclick="switchTool('industry',this)" id="tab-industry">
+      <span class="tab-icon" aria-hidden="true">📊</span><span>Trends</span>
+    </button>
+    <button class="tab-item" onclick="switchTool('copy',this)" id="tab-copy">
+      <span class="tab-icon" aria-hidden="true">✍️</span><span>Copy</span>
+    </button>
+    <button class="tab-item" onclick="switchTool('keywords',this)" id="tab-keywords">
+      <span class="tab-icon" aria-hidden="true">🔑</span><span>Keywords</span>
+    </button>
+    <button class="tab-item" onclick="switchTool('campaign',this)" id="tab-campaign">
+      <span class="tab-icon" aria-hidden="true">🚀</span><span>Build</span>
+    </button>
+  </nav>
+</div>
+
+
+
+<!-- LOADING OVERLAY -->
+<div class="loading-overlay" id="loading-overlay">
+  <div class="lo-spin"></div>
+  <div class="lo-h" id="lo-title">Analyzing your account...</div>
+  <div class="lo-p" id="lo-sub">This takes about 15–20 seconds</div>
+  <div class="lo-steps" id="lo-steps"></div>
+</div>
+
+<!-- MOBILE RESULT SCREEN -->
+<div class="result-screen" id="result-screen">
+  <div class="rs-topbar">
+    <div class="rs-back" onclick="closeResult()">←</div>
+    <div class="rs-title" id="rs-title">Results</div>
+  </div>
+  <div class="rs-body" id="rs-body"></div>
+</div>
+
+<script>
+// ══ VIEW MANAGEMENT ══
+// openApp() / closeApp() live in the auth script block below.
+
+const TOOL_IDS=['audit','website','competitor','industry','copy','keywords','campaign'];
+function switchTool(id,el){
+  TOOL_IDS.forEach(t=>document.getElementById('tool-'+t)?.classList.remove('active'));
+  document.querySelectorAll('.sidebar-item').forEach(i=>i.classList.remove('active'));
+  document.querySelectorAll('.tab-item').forEach(i=>i.classList.remove('active'));
+  document.getElementById('tool-'+id)?.classList.add('active');
+  if(el) el.classList.add('active');
+  const si=[...document.querySelectorAll('.sidebar-item')].find(e=>e.getAttribute('onclick')?.includes("'"+id+"'"));
+  const ti=document.getElementById('tab-'+id);
+  if(si) si.classList.add('active');
+  if(ti) ti.classList.add('active');
+  document.querySelector('.app-main-area')?.scrollTo(0,0);
+  document.querySelector('.app-scroll')?.scrollTo(0,0);
+}
+
+function switchTab(el,paneId){
+  const c=el.closest('.app-card-body');
+  c.querySelectorAll('.rtab').forEach(t=>t.classList.remove('active'));
+  c.querySelectorAll('.rtab-pane').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById(paneId)?.classList.add('active');
+}
+
+// ══ MOBILE DETECTION ══
+const isMobile=()=>window.innerWidth<768;
+
+// ══ LOADING OVERLAY ══
+function showLoading(title, sub, steps){
+  document.getElementById('lo-title').textContent=title;
+  document.getElementById('lo-sub').textContent=sub;
+  const stepsEl=document.getElementById('lo-steps');
+  stepsEl.innerHTML=steps.map((s,i)=>`<div class="lo-step" id="lo-step-${i}"><div class="lo-dot"></div>${s}</div>`).join('');
+  document.getElementById('loading-overlay').classList.add('open');
+  // Animate steps
+  let i=0;
+  const iv=setInterval(()=>{
+    if(i>0) document.getElementById('lo-step-'+(i-1))?.classList.replace('active','done');
+    const cur=document.getElementById('lo-step-'+i);
+    if(cur){ cur.classList.add('active'); i++; }
+    else clearInterval(iv);
+  },1800);
+  return iv;
+}
+function hideLoading(iv){
+  clearInterval(iv);
+  document.getElementById('loading-overlay').classList.remove('open');
+  document.getElementById('lo-steps').querySelectorAll('.lo-step').forEach(s=>{
+    s.classList.remove('active');s.classList.add('done');
+  });
+}
+
+// ══ RESULT SCREEN (mobile) ══
+function showResult(title, html){
+  document.getElementById('rs-title').textContent=title;
+  document.getElementById('rs-body').innerHTML=html;
+  document.getElementById('result-screen').classList.add('open');
+  document.getElementById('rs-body').scrollTop=0;
+}
+function closeResult(){
+  document.getElementById('result-screen').classList.remove('open');
+}
+
+// ══ CLAUDE API ══
+// Calls go through the Netlify function so the API key never reaches the browser.
+async function callClaude(system,user){
+  let res;
+  try{
+    res=await fetch('/api/claude',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({system,user})
+    });
+  }catch(networkErr){
+    throw new Error("Couldn't reach the server. Check your connection and try again.");
+  }
+  let d={};
+  try{ d=await res.json(); }catch(e){}
+  if(!res.ok){
+    if(res.status===429) throw new Error('Too many requests right now — give it a minute and try again.');
+    if(res.status>=500) throw new Error('The AI service is having a moment. Try again shortly.');
+    throw new Error(d?.error||`Request failed (${res.status})`);
+  }
+  const text=d.text||'';
+  if(!text) throw new Error('The AI returned an empty response. Try adding a bit more detail.');
+  return text;
+}
+
+function fmt(t){
+  return t
+    .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+    .replace(/^###\s+(.+)$/gm,'<h3>$1</h3>')
+    .replace(/^##\s+(.+)$/gm,'<h3>$1</h3>')
+    .replace(/^-\s+(.+)$/gm,'<li>$1</li>')
+    .replace(/(<li>[\s\S]*?<\/li>\n?)+/g,m=>`<ul>${m}</ul>`)
+    .replace(/\n{2,}/g,'<br><br>').replace(/\n/g,'<br>');
+}
+
+function escJs(s){return(s||'').replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/\n/g,' ')}
+function setBtn(id,disabled){
+  const el=document.getElementById(id);
+  if(!el) return;
+  el.disabled=disabled;
+  el.classList.toggle('is-busy',disabled);
+  el.setAttribute('aria-busy',disabled?'true':'false');
+  const label=el.querySelector('.btn-label');
+  if(label){
+    if(disabled){
+      if(!label.dataset.idle) label.dataset.idle=label.textContent;
+      label.textContent='Working…';
+    }else if(label.dataset.idle){
+      label.textContent=label.dataset.idle;
+    }
+  }
+}
+
+// ══ ACCOUNT AUDITOR ══
+async function runAudit(){
+  const ind=document.getElementById('a-ind').value.trim();
+  const prob=document.getElementById('a-prob').value.trim();
+  if(!ind){showToast('Please enter your industry / business type');return;}
+  if(!prob){showToast('Please describe what\'s not working');return;}
+
+  setBtn('audit-btn',true);
+  const iv=showLoading(
+    'Auditing your account...',
+    'Takes about 15–20 seconds',
+    ['Reading your campaign details','Identifying wasted spend','Scoring account health','Building fix roadmap']
+  );
+
+  const sys=`You are a senior Google Ads consultant. Audit this account.
+Return ONLY valid JSON, no markdown fences, no text before or after:
+{"score":<0-100>,"verdict":"<e.g. Needs Work>","summary":"<2 sentences mentioning estimated waste>","critical_count":<n>,"win_count":<n>,"critical":"<formatted HTML using <strong> for issue titles and <br> for spacing>","wins":"<formatted HTML list of quick wins>","plan":"<formatted HTML numbered action plan>"}`;
+
+  const msg=`Business/Industry: ${ind}
+Location: ${document.getElementById('a-loc').value||'not specified'}
+Monthly Budget: ${document.getElementById('a-bud').value||'not specified'}
+Primary Goal: ${document.getElementById('a-goal').value||'not specified'}
+Campaign Types: ${document.getElementById('a-camp').value||'not specified'}
+Main Problems: ${prob}`;
+
+  try{
+    const raw=await callClaude(sys,msg);
+    hideLoading(iv);
+    let r;
+    try{
+      r=JSON.parse(raw.replace(/```json|```/g,'').trim());
+    }catch(pe){
+      // If JSON parse fails, show raw text as fallback
+      const html=`<div class="output-box show" style="display:block">${fmt(raw)}</div>`;
+      renderAuditResult(null, html);
+      setBtn('audit-btn',false); return;
+    }
+    const scoreColor=r.score>=70?'#1a8a5a':r.score>=45?'#d97706':'#e8440a';
+    const scoreHtml=`
+      <div class="audit-score-card">
+        <div class="score-ring" style="background:linear-gradient(135deg,${scoreColor},${scoreColor}bb)">
+          <div class="score-ring-num">${r.score||'?'}</div>
+          <div class="score-ring-of">/ 100</div>
+        </div>
+        <div class="score-detail">
+          <h3>${r.verdict||'Audit Complete'}</h3>
+          <p>${r.summary||''}</p>
+          <div class="score-tags">
+            <span class="stag stag-r">${r.critical_count||0} Critical</span>
+            <span class="stag stag-g">${r.win_count||0} Quick Wins</span>
+          </div>
+        </div>
+      </div>`;
+    const tabsHtml=`
+      <div class="rtabs">
+        <div class="rtab active" onclick="switchRsTab(this,'rsc')">🔴 Critical</div>
+        <div class="rtab" onclick="switchRsTab(this,'rsw')">🟢 Quick Wins</div>
+        <div class="rtab" onclick="switchRsTab(this,'rsp')">📋 Action Plan</div>
+      </div>
+      <div id="rsc" class="rtab-pane active" style="font-size:14px;color:var(--ink2);line-height:1.8;padding-top:4px">${r.critical||''}</div>
+      <div id="rsw" class="rtab-pane" style="font-size:14px;color:var(--ink2);line-height:1.8;padding-top:4px">${r.wins||''}</div>
+      <div id="rsp" class="rtab-pane" style="font-size:14px;color:var(--ink2);line-height:1.8;padding-top:4px">${r.plan||''}</div>`;
+
+    renderAuditResult(scoreHtml+tabsHtml, null);
+    setBtn('audit-btn',false);
+  }catch(e){
+    hideLoading(iv); setBtn('audit-btn',false);
+    showToast('Error: '+e.message);
+  }
+}
+
+function renderAuditResult(html, fallbackHtml){
+  const content=html||fallbackHtml;
+  if(isMobile()){
+    showResult('Your Audit Report', content);
+  } else {
+    // Desktop: show inline
+    document.getElementById('audit-placeholder').style.display='none';
+    document.getElementById('audit-loading').classList.remove('show');
+    document.getElementById('audit-score-area').innerHTML='';
+    document.getElementById('audit-tabs-area').style.display='none';
+    // Insert into result card
+    const area=document.getElementById('audit-score-area');
+    area.innerHTML=content;
+    area.style.display='block';
+  }
+}
+
+function switchRsTab(el,id){
+  const c=el.closest('.result-screen')?.querySelector('.rs-body')||el.closest('.app-card-body');
+  if(!c) return;
+  c.querySelectorAll('.rtab').forEach(t=>t.classList.remove('active'));
+  c.querySelectorAll('.rtab-pane').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById(id)?.classList.add('active');
+}
+
+// ══ AD COPY ══
+async function runCopy(){
+  const biz=document.getElementById('c-biz').value.trim();
+  const kw=document.getElementById('c-kw').value.trim();
+  if(!biz){showToast('Please enter your business name');return;}
+  if(!kw){showToast('Please enter your target keyword');return;}
+
+  setBtn('copy-btn',true);
+  const iv=showLoading(
+    'Writing your ad copy...',
+    'Crafting multiple variants for you',
+    ['Understanding your business','Writing headlines','Writing descriptions','Testing character limits']
+  );
+
+  const n=document.getElementById('c-num').value;
+  const sys=`You are a Google Ads copywriter. Return ONLY a JSON array, no text, no markdown:
+[{"h1":"","h2":"","h3":"","d1":"","d2":"","angle":""}]
+STRICT limits: h1/h2/h3 max 30 characters each, d1/d2 max 90 characters each. Count carefully.`;
+  const msg=`Business: ${biz}
+Keyword: ${kw}
+USPs: ${document.getElementById('c-usp').value||'not provided'}
+Location: ${document.getElementById('c-loc').value||'not specified'}
+CTA: ${document.getElementById('c-cta').value}
+Generate ${n} variants with different angles: urgency, social proof, value, local trust, fear of missing out.`;
+
+  try{
+    const raw=await callClaude(sys,msg);
+    hideLoading(iv);
+    const variants=JSON.parse(raw.replace(/```json|```/g,'').trim());
+    const html=variants.map((v,i)=>`
+      <div class="variant-card">
+        <div class="variant-label">Variant ${i+1} · ${v.angle||'Angle '+(i+1)}</div>
+        <div class="variant-headline">${v.h1||''} | ${v.h2||''} | ${v.h3||''}</div>
+        <div class="variant-url">yourwebsite.com</div>
+        <div class="variant-desc">${v.d1||''}</div>
+        <div class="variant-desc" style="margin-top:3px">${v.d2||''}</div>
+        <div class="variant-footer">
+          <span class="char-note">H: ${[v.h1,v.h2,v.h3].join(' | ').length}ch · D: ${[v.d1,v.d2].join(' ').length}ch</span>
+          <button class="btn-copy-v" onclick="copyVariant(this,'${escJs(v.h1)}','${escJs(v.h2)}','${escJs(v.h3)}','${escJs(v.d1)}','${escJs(v.d2)}')">Copy</button>
+        </div>
+      </div>`).join('');
+    if(isMobile()){
+      showResult('Your Ad Copy', html);
+    } else {
+      document.getElementById('copy-placeholder').style.display='none';
+      document.getElementById('copy-loading').classList.remove('show');
+      document.getElementById('copy-output-area').innerHTML=html;
+    }
+    setBtn('copy-btn',false);
+  }catch(e){
+    hideLoading(iv); setBtn('copy-btn',false);
+    showToast('Error: '+e.message);
+  }
+}
+
+function copyVariant(btn,h1,h2,h3,d1,d2){
+  navigator.clipboard?.writeText(`H1: ${h1}\nH2: ${h2}\nH3: ${h3}\nD1: ${d1}\nD2: ${d2}`);
+  btn.textContent='✓ Copied!';
+  setTimeout(()=>btn.textContent='Copy',2000);
+}
+
+// ══ KEYWORDS ══
+async function runKeywords(){
+  const svc=document.getElementById('k-svc').value.trim();
+  if(!svc){showToast('Please enter your service or product');return;}
+
+  setBtn('kw-btn',true);
+  const iv=showLoading(
+    'Researching keywords...',
+    'Building your complete strategy',
+    ['Analyzing search intent','Finding exact match keywords','Building negative keyword list','Creating ad group structure']
+  );
+
+  const sys=`You are a Google Ads keyword strategist. Be specific. Use ### headers. Give real, actionable keywords.`;
+  const msg=`Service: ${svc}
+Location: ${document.getElementById('k-loc').value||'not specified'}
+Budget: ${document.getElementById('k-bud').value||'not specified'}
+Goal: ${document.getElementById('k-goal').value}
+Wasted terms to negate: ${document.getElementById('k-neg').value||'none provided'}
+
+Provide:
+### 🎯 Exact Match Keywords (high intent, most important)
+### 📡 Phrase Match Keywords (medium intent)
+### 🔍 Broad Match Keywords (use sparingly, 2-3 max)
+### 🚫 Negative Keyword List (stop wasted spend — include at least 20)
+### 💰 Bid Strategy & Budget Split
+### 📊 Ad Group Structure`;
+
+  try{
+    const raw=await callClaude(sys,msg);
+    hideLoading(iv);
+    const html=`<div class="output-box show" style="display:block">${fmt(raw)}</div>`;
+    if(isMobile()){
+      showResult('Keyword Strategy', html);
+    } else {
+      document.getElementById('kw-placeholder').style.display='none';
+      document.getElementById('kw-loading').classList.remove('show');
+      const out=document.getElementById('kw-output');
+      out.innerHTML=fmt(raw); out.classList.add('show');
+    }
+    setBtn('kw-btn',false);
+  }catch(e){
+    hideLoading(iv); setBtn('kw-btn',false);
+    showToast('Error: '+e.message);
+  }
+}
+
+// ══ CAMPAIGN BUILDER ══
+async function runCampaign(){
+  const name=document.getElementById('cb-name').value.trim();
+  const svcs=document.getElementById('cb-svcs').value.trim();
+  if(!name){showToast('Please enter your business name');return;}
+  if(!svcs){showToast('Please enter your key services');return;}
+
+  setBtn('cb-btn',true);
+  const iv=showLoading(
+    'Building your campaign...',
+    'Creating ad groups, keywords & copy',
+    ['Planning campaign structure','Building ad groups','Writing keywords','Writing ad copy','Final review']
+  );
+
+  const sys=`You are a Google Ads campaign architect. Build implementation-ready campaigns. Use ### headers. Give real examples.`;
+  const msg=`Build a complete Google Ads Search campaign:
+Business: ${name}
+Location: ${document.getElementById('cb-loc').value||'not specified'}
+Budget: ${document.getElementById('cb-bud').value||'not specified'}
+Goal: ${document.getElementById('cb-goal').value}
+Services: ${svcs}
+USPs: ${document.getElementById('cb-usps').value||'not specified'}
+
+### 📋 Campaign Overview (name, budget, bidding, targeting)
+### Ad Group 1: [Theme Name]
+Keywords (8-10, mix of match types)
+H1 / H2 / H3 (max 30 chars each)
+D1 / D2 (max 90 chars each)
+[Repeat for 3-4 more ad groups]
+### 🚫 Account-Level Negative Keywords (20+)
+### ✅ Launch Checklist (5-7 steps)`;
+
+  try{
+    const raw=await callClaude(sys,msg);
+    hideLoading(iv);
+    const html=`<div class="output-box show" style="display:block">${fmt(raw)}</div>`;
+    if(isMobile()){
+      showResult('Campaign Blueprint', html);
+    } else {
+      document.getElementById('cb-placeholder').style.display='none';
+      document.getElementById('cb-loading').classList.remove('show');
+      const out=document.getElementById('cb-output');
+      out.innerHTML=fmt(raw); out.classList.add('show');
+    }
+    setBtn('cb-btn',false);
+  }catch(e){
+    hideLoading(iv); setBtn('cb-btn',false);
+    showToast('Error: '+e.message);
+  }
+}
+
+// ══ WEBSITE SCANNER ══
+async function runWebsiteScan(){
+  const url=document.getElementById('ws-url').value.trim();
+  const biz=document.getElementById('ws-biz').value.trim();
+  const loc=document.getElementById('ws-loc').value.trim();
+  if(!url){showToast('Please enter your website URL');return;}
+  if(!biz){showToast('Please enter your business type');return;}
+
+  setBtn('ws-btn',true);
+  const iv=showLoading(
+    'Scanning your website...',
+    'Analyzing landing page & conversion readiness',
+    ['Reading your website structure','Checking conversion elements','Analyzing ad relevance','Scoring Google Ads readiness','Building improvement plan']
+  );
+
+  const sys=`You are a Google Ads landing page expert and conversion rate specialist. You audit websites for Google Ads readiness and conversion optimization. Be brutally honest and specific. Use ### headers.`;
+
+  const msg=`Audit this website for Google Ads readiness and give a full conversion optimization report:
+
+Website URL: ${url}
+Business Type: ${biz}
+Location: ${loc||'not specified'}
+What they advertise: ${document.getElementById('ws-goal').value||'not specified'}
+Monthly Ad Budget: ${document.getElementById('ws-bud').value||'not specified'}
+Current Problems: ${document.getElementById('ws-prob').value||'none mentioned'}
+
+Based on the URL, business type and location, provide a comprehensive audit covering:
+
+### 🎯 Google Ads Readiness Score
+Give a score out of 100 and explain why. Be specific about what's likely on their website based on the industry.
+
+### 🚨 Critical Landing Page Issues
+What's almost certainly wrong with a typical ${biz} website that kills Google Ads conversions. Be specific to this industry.
+
+### 📞 Conversion Rate Problems
+What's stopping visitors from calling/booking. Give specific fixes.
+
+### ✍️ Ad-to-Landing Page Relevance
+How well their ads likely match their landing page. What message match issues exist.
+
+### 🏆 What Top Competitors' Websites Do Better
+What the best-performing ${biz} businesses in ${loc||'Canada'} do on their websites that most don't.
+
+### ⚡ Quick Wins (Fix This Week)
+5 specific changes they can make immediately to get more calls from the same ad spend.
+
+### 📈 Full Optimization Roadmap
+Month-by-month plan to turn their website into a high-converting Google Ads landing page.
+
+### 💰 Estimated Impact
+If they fix these issues, what CPA improvement and lead volume increase should they expect?`;
+
+  try{
+    const raw=await callClaude(sys,msg);
+    hideLoading(iv);
+    const html=`<div style="font-size:14px;color:var(--ink2);line-height:1.8">${fmt(raw)}</div>`;
+    if(isMobile()){
+      showResult('Website Audit Report',html);
+    } else {
+      document.getElementById('ws-placeholder').style.display='none';
+      document.getElementById('ws-loading').classList.remove('show');
+      const out=document.getElementById('ws-output');
+      out.innerHTML=fmt(raw); out.classList.add('show');
+    }
+    setBtn('ws-btn',false);
+  }catch(e){
+    hideLoading(iv); setBtn('ws-btn',false);
+    showToast('Error: '+e.message);
+  }
+}
+
+// ══ COMPETITOR INTELLIGENCE ══
+async function runCompetitorIntel(){
+  const biz=document.getElementById('ci-biz').value.trim();
+  const loc=document.getElementById('ci-loc').value.trim();
+  const svc=document.getElementById('ci-svc').value.trim();
+  if(!biz){showToast('Please enter your business type');return;}
+  if(!loc){showToast('Please enter your city/area');return;}
+
+  setBtn('ci-btn',true);
+  const iv=showLoading(
+    'Researching your market...',
+    'Analyzing competitor strategies',
+    ['Identifying key competitors','Analyzing their ad strategies','Finding keyword gaps','Uncovering messaging angles','Building your counter-strategy']
+  );
+
+  const sys=`You are a competitive intelligence expert specializing in Google Ads. You have deep knowledge of how businesses in every industry advertise in Canadian and North American markets. Be specific, actionable, and strategic. Use ### headers.`;
+
+  const msg=`Provide a detailed competitive intelligence report for:
+
+Business Type: ${biz}
+Location: ${loc}
+Main Service: ${svc||biz}
+Monthly Budget: ${document.getElementById('ci-bud').value||'not specified'}
+Known Competitors: ${document.getElementById('ci-comp').value||'Research the main competitors in this market'}
+Focus: ${document.getElementById('ci-focus').value}
+
+Deliver a full competitor intelligence report:
+
+### 🏆 Top Competitors in ${loc} for ${biz}
+Name the likely top 5 competitors, what they're known for, and their estimated ad spend.
+
+### 🔑 Keywords Competitors Are Bidding On
+List 20-30 specific keywords they're almost certainly targeting, organized by:
+- High-intent (bottom funnel) keywords
+- Informational keywords  
+- Brand/competitor keywords
+
+### ✍️ Competitor Ad Copy Analysis
+What headlines and descriptions are typical in this market. What angles they use (price, speed, trust, local, emergency). Give 3-5 example ad copy styles they're likely running.
+
+### 💰 Offers & Promotions Competitors Use
+What free offers, guarantees, and promotions are common in this industry (free quotes, same-day service, warranties etc.)
+
+### 📊 Their Landing Page Strategy
+What their websites typically look like, what CTAs they use, how they handle trust signals.
+
+### 🎯 Gaps & Opportunities YOU Can Exploit
+What are competitors NOT doing well? What keywords are underserved? What messaging angles aren't being used? Where can you win?
+
+### ⚔️ Your Counter-Strategy
+Specific recommendations for how to position against these competitors:
+- Which keywords to prioritize
+- What ad copy angles to use
+- What offer to lead with
+- How to differentiate
+
+### 📈 Realistic Market Share Opportunity
+With ${document.getElementById('ci-bud').value||'a competitive budget'}, what market share and lead volume is realistic in ${loc}?`;
+
+  try{
+    const raw=await callClaude(sys,msg);
+    hideLoading(iv);
+    const html=`<div style="font-size:14px;color:var(--ink2);line-height:1.8">${fmt(raw)}</div>`;
+    if(isMobile()){
+      showResult('Competitor Intelligence Report',html);
+    } else {
+      document.getElementById('ci-placeholder').style.display='none';
+      document.getElementById('ci-loading').classList.remove('show');
+      const out=document.getElementById('ci-output');
+      out.innerHTML=fmt(raw); out.classList.add('show');
+    }
+    setBtn('ci-btn',false);
+  }catch(e){
+    hideLoading(iv); setBtn('ci-btn',false);
+    showToast('Error: '+e.message);
+  }
+}
+
+// ══ INDUSTRY INSIGHTS ══
+async function runIndustryInsights(){
+  const ind = document.getElementById('ii-ind').value;
+  const custom = document.getElementById('ii-custom').value.trim();
+  const industry = custom || ind;
+  const loc = document.getElementById('ii-loc').value.trim();
+  if(!industry){ showToast('Please select your industry'); return; }
+  if(!loc){ showToast('Please enter your location'); return; }
+
+  setBtn('ii-btn', true);
+  const iv = showLoading(
+    'Compiling industry data...',
+    'Researching benchmarks & trends for your niche',
+    ['Gathering industry benchmarks','Analyzing top keywords','Researching seasonal trends','Building winning strategy']
+  );
+
+  const bud = document.getElementById('ii-bud').value;
+  const focus = document.getElementById('ii-focus').value;
+  const challenge = document.getElementById('ii-challenge').value.trim();
+  const sys = `You are a Google Ads industry specialist with deep expertise in PPC benchmarks, seasonal trends, and niche-specific strategies. Be specific, data-driven, and actionable. Use ### headers.`;
+
+  const benchmarksPromise = callClaude(sys,`Provide Google Ads benchmarks for ${industry} in ${loc}. Budget: ${bud||'not specified'}.
+### 📈 Industry Benchmarks
+Average CPC, CTR, Conversion Rate, CPA, Quality Score — give realistic ranges for ${industry}.
+### 💰 Budget Guide
+Minimum to get results, competitive budget, domination budget.
+### 🏆 Performance Scorecard
+Rate Poor/Average/Good/Excellent with specific numbers.
+### ⚠️ Top 5 Mistakes ${industry} Businesses Make in Google Ads`);
+
+  const keywordsPromise = callClaude(sys,`Top Google Ads keywords for ${industry} in ${loc}.
+### 🎯 High-Intent Keywords (15-20 with CPC estimates)
+### 📡 Medium-Intent Keywords (10-15)
+### 🔍 Long-Tail Keywords (10-15, lower competition)
+### 🚫 Critical Negative Keywords (25-30 must-add negatives)
+### 📍 Location Keywords for ${loc}
+### 💡 Keyword Strategy Recommendation for ${bud||'typical'} budget`);
+
+  const strategyPromise = callClaude(sys,`Winning Google Ads strategy for ${industry} in ${loc}. Budget: ${bud||'not specified'}. Challenge: ${challenge||'getting quality leads'}.
+### 🎯 Ideal Campaign Structure
+### ✍️ Ad Copy Angles That Convert (5 examples with sample headlines)
+### 📞 Conversion Strategy (landing page must-haves, call-only vs website)
+### 🏆 Bidding Strategy (what works at different budget levels)
+### 📈 Realistic Results Timeline (week 1, month 1, month 3, month 6)`);
+
+  const seasonalPromise = callClaude(sys,`Seasonal trends for ${industry} Google Ads in ${loc}.
+### 📅 Monthly Demand Calendar (rate each month Low/Medium/High/Peak with explanation)
+### 🌡️ Seasonal Budget Strategy (when to increase/decrease spend)
+### ⚡ Best Days & Hours to Advertise
+### 🎉 Key Seasonal Opportunities & Promotions
+### 📊 Recommended Annual Budget Split`);
+
+  try{
+    const [benchmarks, keywords, strategy, seasonal] = await Promise.all([
+      benchmarksPromise, keywordsPromise, strategyPromise, seasonalPromise
+    ]);
+    hideLoading(iv); setBtn('ii-btn', false);
+
+    const bmHtml = `<div style="font-size:14px;color:var(--ink2);line-height:1.8">${fmt(benchmarks)}</div>`;
+    const kwHtml = `<div style="font-size:14px;color:var(--ink2);line-height:1.8">${fmt(keywords)}</div>`;
+    const stHtml = `<div style="font-size:14px;color:var(--ink2);line-height:1.8">${fmt(strategy)}</div>`;
+    const seHtml = `<div style="font-size:14px;color:var(--ink2);line-height:1.8">${fmt(seasonal)}</div>`;
+
+    if(isMobile()){
+      showResult('Industry Insights',`
+        <div style="margin-bottom:16px">
+          <div style="font-family:var(--ff-head);font-size:22px;color:var(--ink);margin-bottom:4px">${industry} · ${loc}</div>
+          <div style="font-size:13px;color:var(--ink3)">Tap a tab to switch sections</div>
+        </div>
+        <div class="rtabs">
+          <div class="rtab active" onclick="switchRsTab(this,'mob-bm')">📈 Benchmarks</div>
+          <div class="rtab" onclick="switchRsTab(this,'mob-kw')">🔑 Keywords</div>
+          <div class="rtab" onclick="switchRsTab(this,'mob-st')">🎯 Strategy</div>
+          <div class="rtab" onclick="switchRsTab(this,'mob-se')">📅 Seasonal</div>
+        </div>
+        <div id="mob-bm" class="rtab-pane active">${bmHtml}</div>
+        <div id="mob-kw" class="rtab-pane">${kwHtml}</div>
+        <div id="mob-st" class="rtab-pane">${stHtml}</div>
+        <div id="mob-se" class="rtab-pane">${seHtml}</div>`);
+    } else {
+      document.getElementById('ii-placeholder').style.display='none';
+      document.getElementById('ii-loading').classList.remove('show');
+      document.getElementById('ii-benchmarks').innerHTML = bmHtml;
+      document.getElementById('ii-keywords').innerHTML = kwHtml;
+      document.getElementById('ii-strategy').innerHTML = stHtml;
+      document.getElementById('ii-seasonal').innerHTML = seHtml;
+      document.getElementById('ii-tabs-area').style.display='block';
+    }
+  }catch(e){
+    hideLoading(iv); setBtn('ii-btn', false);
+    showToast('Error: '+e.message);
+  }
+}
+</script>
+
+<script>
+// ══ AUTH & STRIPE ══
+
+// ⚠️ REPLACE THIS WITH YOUR STRIPE PAYMENT LINK
+// Go to Stripe Dashboard → Payment Links → Create Link
+// Set: Product = AdsGrader Pro, Price = $29/month, Trial = 7 days
+// Then paste the link here:
+const STRIPE_LINK = 'https://buy.stripe.com/aFafZj8bJbYNccf28w6kg02';
+
+// Simple in-memory user store (replace with real backend later)
+let currentUser = null;
+const users = JSON.parse(localStorage.getItem('ag_users') || '{}');
+
+function showLanding(){
+  document.getElementById('view-auth').classList.remove('active');
+  document.getElementById('view-landing').classList.add('active');
+  document.getElementById('view-app').classList.remove('active');
+  window.scrollTo(0,0);
+}
+
+function showAuth(tab='signup'){
+  document.getElementById('view-landing').classList.remove('active');
+  document.getElementById('view-app').classList.remove('active');
+  document.getElementById('view-auth').classList.add('active');
+  switchAuthTab(tab);
+  window.scrollTo(0,0);
+}
+
+function switchAuthTab(tab){
+  const isSignup = tab === 'signup';
+  const tS=document.getElementById('tab-signup'), tL=document.getElementById('tab-login');
+  tS.classList.toggle('active', isSignup);
+  tL.classList.toggle('active', !isSignup);
+  tS.setAttribute('aria-selected', String(isSignup));
+  tL.setAttribute('aria-selected', String(!isSignup));
+  document.getElementById('signup-form').style.display = isSignup ? 'block' : 'none';
+  document.getElementById('login-form').style.display = isSignup ? 'none' : 'block';
+  document.getElementById('trial-banner').style.display = isSignup ? 'flex' : 'none';
+  document.getElementById('auth-switch-text').innerHTML = isSignup
+    ? 'Already have an account? <span onclick="switchAuthTab(\'login\')">Sign in</span>'
+    : "Don't have an account? <span onclick=\"switchAuthTab('signup')\">Sign up free</span>";
+}
+
+function handleGoogleAuth(){
+  // TODO: wire up Google OAuth / One Tap here.
+  // Until then, send people to the email form rather than faking a session.
+  showToast('Google sign-in is coming soon — sign up with your email below.','');
+  const isSignup = document.getElementById('signup-form').style.display !== 'none';
+  document.getElementById(isSignup ? 'auth-fname' : 'login-email')?.focus();
+}
+
+function handleSignup(){
+  const fname = document.getElementById('auth-fname').value.trim();
+  const lname = document.getElementById('auth-lname').value.trim();
+  const email = document.getElementById('auth-email').value.trim();
+  const password = document.getElementById('auth-password').value;
+  const company = document.getElementById('auth-company').value.trim();
+
+  clearErrors(['auth-fname','auth-email','auth-password']);
+  if(!fname){ fieldError('auth-fname','Enter your first name'); return; }
+  if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ fieldError('auth-email','Enter a valid email address'); return; }
+  if(!password || password.length < 6){ fieldError('auth-password','Use at least 6 characters'); return; }
+
+  const btn = document.getElementById('signup-btn');
+  btn.dataset.idle = btn.textContent.trim();
+  btn.textContent = 'Creating account…';
+  btn.classList.add('loading');
+
+  setTimeout(()=>{
+    // Save user
+    currentUser = {
+      name: fname + ' ' + lname,
+      email, company,
+      plan: 'trial',
+      signedUp: new Date().toISOString()
+    };
+    users[email] = { ...currentUser, password };
+    localStorage.setItem('ag_users', JSON.stringify(users));
+    localStorage.setItem('ag_user', JSON.stringify(currentUser));
+
+    btn.textContent = btn.dataset.idle || 'Start My Free Trial →';
+    btn.classList.remove('loading');
+
+    // Show Stripe modal
+    showStripeModal();
+  }, 800);
+}
+
+function handleLogin(){
+  const email = document.getElementById('login-email').value.trim();
+  const password = document.getElementById('login-password').value;
+
+  clearErrors(['login-email','login-password']);
+  if(!email){ fieldError('login-email','Enter your email address'); return; }
+  if(!password){ fieldError('login-password','Enter your password'); return; }
+
+  const btn = document.getElementById('login-btn');
+  btn.dataset.idle = btn.textContent.trim();
+  btn.textContent = 'Signing in…';
+  btn.classList.add('loading');
+
+  setTimeout(()=>{
+    const saved = users[email];
+    btn.textContent = btn.dataset.idle || 'Sign In to AdsGrader';
+    btn.classList.remove('loading');
+    if(saved && saved.password === password){
+      currentUser = saved;
+      localStorage.setItem('ag_user', JSON.stringify(currentUser));
+      // Go straight to app
+      openApp();
+    } else {
+      fieldError('login-password','Email or password is incorrect');
+    }
+  }, 600);
+}
+
+function showStripeModal(){
+  document.getElementById('stripe-overlay').classList.add('open');
+}
+
+function closeStripeModal(){
+  document.getElementById('stripe-overlay').classList.remove('open');
+  // Let them into app anyway for trial
+  openApp();
+}
+
+function goToStripe(){
+  if(STRIPE_LINK === 'YOUR_STRIPE_PAYMENT_LINK_HERE'){
+    showToast('⚠️ Add your Stripe link in the code first!');
+    // Still let them into app for demo
+    setTimeout(()=>{
+      document.getElementById('stripe-overlay').classList.remove('open');
+      openApp();
+    }, 1500);
+    return;
+  }
+  // Prefill email in Stripe if available
+  const email = currentUser?.email || '';
+  const url = email
+    ? `${STRIPE_LINK}?prefilled_email=${encodeURIComponent(email)}`
+    : STRIPE_LINK;
+  window.open(url, '_blank');
+  // Also let them into app
+  setTimeout(()=>{
+    document.getElementById('stripe-overlay').classList.remove('open');
+    openApp();
+  }, 1000);
+}
+
+function openApp(){
+  // Check if logged in
+  const saved = localStorage.getItem('ag_user');
+  if(saved) currentUser = JSON.parse(saved);
+
+  document.getElementById('view-landing').classList.remove('active');
+  document.getElementById('view-auth').classList.remove('active');
+  document.getElementById('view-app').classList.add('active');
+
+  // Update app user display
+  if(currentUser){
+    const initials = currentUser.name
+      ? currentUser.name.split(' ').map(n=>n[0]).join('').substring(0,2).toUpperCase()
+      : 'U';
+    document.querySelector('.app-av').textContent = initials;
+  }
+  window.scrollTo(0,0);
+}
+
+function closeApp(){
+  document.getElementById('view-app').classList.remove('active');
+  document.getElementById('view-landing').classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// Auto-login if user already exists
+window.addEventListener('DOMContentLoaded', ()=>{
+  const saved = localStorage.getItem('ag_user');
+  if(saved){
+    try{ currentUser = JSON.parse(saved); } catch(e){}
+  }
+});
+</script>
+
+<script>
+// ══ TOAST ══
+let toastTimer;
+function showToast(msg,kind='error'){
+  let t=document.getElementById('toast');
+  if(!t){
+    t=document.createElement('div');
+    t.id='toast';
+    t.className='toast';
+    t.setAttribute('role','status');
+    t.setAttribute('aria-live','polite');
+    document.body.appendChild(t);
+  }
+  t.className='toast '+kind;
+  t.textContent=msg;
+  clearTimeout(toastTimer);
+  requestAnimationFrame(()=>t.classList.add('show'));
+  toastTimer=setTimeout(()=>t.classList.remove('show'),4000);
+}
+
+// ══ PASSWORD VISIBILITY ══
+function togglePw(inputId,btn){
+  const input=document.getElementById(inputId);
+  if(!input) return;
+  const show=input.type==='password';
+  input.type=show?'text':'password';
+  btn.textContent=show?'Hide':'Show';
+  btn.setAttribute('aria-label',show?'Hide password':'Show password');
+  input.focus();
+}
+
+// ══ INLINE FIELD VALIDATION ══
+function fieldError(inputId,message){
+  const input=document.getElementById(inputId);
+  const err=document.getElementById('err-'+inputId);
+  if(!input) return;
+  if(message){
+    input.classList.add('invalid');
+    input.setAttribute('aria-invalid','true');
+    if(err){ err.textContent=message; err.classList.add('show'); }
+    input.focus();
+  }else{
+    input.classList.remove('invalid');
+    input.removeAttribute('aria-invalid');
+    if(err){ err.textContent=''; err.classList.remove('show'); }
+  }
+}
+function clearErrors(ids){ ids.forEach(id=>fieldError(id,null)); }
+// Clear a field's error as soon as the user starts fixing it
+document.addEventListener('input',e=>{
+  if(e.target.classList?.contains('invalid')) fieldError(e.target.id,null);
+});
+
+// ══ KEYBOARD SUPPORT ══
+// Div-based controls (result tabs, span links) still need Enter/Space
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'&&e.key!==' ') return;
+  const el=e.target;
+  if(el.matches?.('.rtab,[role="button"]')){
+    e.preventDefault();
+    el.click();
+  }
+});
+// Escape closes whatever is on top
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape') return;
+  if(document.getElementById('stripe-overlay')?.classList.contains('open')){ closeStripeModal(); return; }
+  if(document.getElementById('result-screen')?.classList.contains('open')){ closeResult(); }
+});
+// Submit auth forms with Enter
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'||!e.target.classList?.contains('auth-input')) return;
+  e.preventDefault();
+  const inLogin=document.getElementById('login-form')?.contains(e.target);
+  (inLogin?handleLogin:handleSignup)();
+});
+
+// ══ NAV SHADOW ON SCROLL ══
+const landingNav=document.getElementById('landing-nav');
+if(landingNav){
+  const onScroll=()=>landingNav.classList.toggle('scrolled',window.scrollY>8);
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+}
+
+// ══ TAB / SIDEBAR ARIA SYNC ══
+// switchTool moves the .active class; mirror it for assistive tech.
+(function(){
+  const sync=()=>document.querySelectorAll('.sidebar-item,.tab-item').forEach(el=>{
+    el.classList.contains('active')
+      ? el.setAttribute('aria-current','page')
+      : el.removeAttribute('aria-current');
+  });
+  const orig=window.switchTool;
+  if(typeof orig==='function'){
+    window.switchTool=function(...a){ orig.apply(this,a); sync(); };
+  }
+  sync();
+})();
+</script>
+</body>
+</html>
