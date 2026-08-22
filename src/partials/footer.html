@@ -1,0 +1,64 @@
+<!-- FOOTER
+     PURPOSE: last-chance conversion, trust reinforcement and SEO internal
+     linking. CRO: repeats the offer for people who scrolled past every earlier
+     CTA, and answers the two silent questions ("are they real?" / "are they
+     near me?") with address, phone and service areas. -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="brand brand--footer" href="/">
+          {% partial logo %}
+          <span class="brand__text">The Social <em>Shepherd</em></span>
+        </a>
+        <p class="footer__pitch">We build the lead engine for Canadian home-service, dental and legal businesses — paid search, paid social, local SEO and the pages that turn clicks into booked jobs.</p>
+        <p class="footer__contact">
+          <a href="tel:{{site.phone_href}}">{{site.phone_display}}</a><br>
+          <a href="mailto:{{site.email}}">{{site.email}}</a><br>
+          <span>{{site.address_locality}}, {{site.address_region}} · Serving all of Canada</span>
+        </p>
+      </div>
+
+      <div class="footer__cols">
+        <div class="footer__col">
+          <h3>Services</h3>
+          <a href="/services/google-ads/">Google Ads management</a>
+          <a href="/services/meta-ads/">Meta &amp; Instagram ads</a>
+          <a href="/services/local-seo/">Local SEO &amp; Google Business</a>
+          <a href="/services/landing-pages/">Landing pages &amp; CRO</a>
+          <a href="/services/">All services</a>
+        </div>
+        <div class="footer__col">
+          <h3>Industries</h3>
+          <a href="/industries/home-services/">Home services &amp; trades</a>
+          <a href="/industries/dental/">Dental &amp; medical</a>
+          <a href="/industries/legal/">Law firms</a>
+          <a href="/industries/">All industries</a>
+        </div>
+        <div class="footer__col">
+          <h3>Company</h3>
+          <a href="/about/">About us</a>
+          <a href="/results/">Results</a>
+          <a href="/pricing/">Pricing</a>
+          <a href="/resources/">Resources</a>
+          <a href="/contact/">Contact</a>
+        </div>
+        <div class="footer__col">
+          <h3>Start here</h3>
+          <a href="/book/">Book a growth call</a>
+          <a href="/free-audit/">Free ad account audit</a>
+          <a href="/pricing/">See our pricing</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bar">
+      <p>© {{year}} {{site.name}}. All rights reserved.</p>
+      <nav class="footer__legal" aria-label="Legal">
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/sitemap.xml">Sitemap</a>
+      </nav>
+    </div>
+  </div>
+</footer>

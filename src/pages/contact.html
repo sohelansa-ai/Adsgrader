@@ -1,0 +1,87 @@
+<!--meta
+title: Contact The Social Shepherd
+description: Call, email or send a message. Based in Toronto, working with service businesses across Canada. We reply within two business hours.
+nav: 
+priority: 0.6
+-->
+
+<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span>Contact</nav></div>
+
+<!-- CONTACT PAGE
+     PURPOSE: catch every intent the two conversion pages do not cover —
+     partnerships, existing clients, press, and people who simply prefer email.
+     CRO: The three contact methods are ordered by speed, and the page still
+     routes the highest-value intent (a prospective client) to the booking page
+     rather than into a generic inbox. -->
+<section class="sec" style="padding-top:40px">
+  <div class="wrap" style="display:grid;grid-template-columns:.95fr 1.05fr;gap:52px;align-items:start" id="contactGrid">
+    <div>
+      <p class="eyebrow">Contact</p>
+      <h1 style="font-size:clamp(2rem,1.4rem + 2.2vw,2.9rem);margin-bottom:18px">Talk to a person, not a ticket queue.</h1>
+      <p class="lead">Every message goes to a strategist. We reply within two business hours, and if we are not the right people to help we will tell you who is.</p>
+
+      <div class="grid" style="gap:14px;margin-top:32px">
+        <div class="card" style="padding:22px">
+          <h4>Phone — fastest</h4>
+          <p style="margin:6px 0 0"><a href="tel:{{site.phone_href}}" style="color:var(--green);font-weight:700;font-size:19px;text-decoration:none">{{site.phone_display}}</a></p>
+          <p class="small muted" style="margin:4px 0 0">Monday to Friday, 8:30am–6pm ET</p>
+        </div>
+        <div class="card" style="padding:22px">
+          <h4>Email</h4>
+          <p style="margin:6px 0 0"><a href="mailto:{{site.email}}" style="color:var(--green);font-weight:700;text-decoration:none">{{site.email}}</a></p>
+          <p class="small muted" style="margin:4px 0 0">Replies within 2 business hours</p>
+        </div>
+        <div class="card card--flag" style="padding:22px">
+          <h4>Thinking about hiring us?</h4>
+          <p class="small" style="margin:6px 0 12px">Skip the back-and-forth. The growth call gets you a real diagnosis instead of a "thanks, we'll be in touch".</p>
+          <a class="btn btn--primary btn--sm" href="/book/" data-track="book-contact">Book a growth call</a>
+        </div>
+      </div>
+
+      <p class="small muted" style="margin-top:26px">{{site.address_locality}}, {{site.address_region}} · Serving clients across Canada, remotely and on site.</p>
+    </div>
+
+    <div>
+      <form class="form" data-validate name="contact" method="POST"
+            data-netlify="true" netlify-honeypot="company-website" action="/thank-you/">
+        <input type="hidden" name="form-name" value="contact">
+        <p class="hp"><label>Do not fill this in: <input name="company-website" tabindex="-1" autocomplete="off"></label></p>
+
+        <h3 style="margin-bottom:20px">Send a message</h3>
+        <div class="field field--row">
+          <div>
+            <label for="c-name">Name</label>
+            <input id="c-name" name="name" type="text" required autocomplete="name">
+            <p class="err">Please add your name.</p>
+          </div>
+          <div>
+            <label for="c-email">Email</label>
+            <input id="c-email" name="email" type="email" required autocomplete="email">
+            <p class="err">Please add a valid email.</p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="c-topic">What's this about?</label>
+          <select id="c-topic" name="topic" required>
+            <option value="">Choose one…</option>
+            <option>I'm interested in working together</option>
+            <option>I'm an existing client</option>
+            <option>Partnership or referral</option>
+            <option>Careers</option>
+            <option>Something else</option>
+          </select>
+          <p class="err">Please choose an option.</p>
+        </div>
+        <div class="field">
+          <label for="c-msg">Message</label>
+          <textarea id="c-msg" name="message" required></textarea>
+          <p class="err">Please add a message.</p>
+        </div>
+        <button type="submit" class="btn btn--accent btn--lg btn--block" data-sending="Sending…">Send message</button>
+        <p class="form__legal">We use your details to reply to you and nothing else. See our <a href="/privacy/" style="color:var(--green)">privacy policy</a>.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>@media (max-width:900px){ #contactGrid{grid-template-columns:1fr !important;gap:36px} }</style>

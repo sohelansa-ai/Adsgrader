@@ -1,0 +1,103 @@
+<!--meta
+title: Free Google Ads Account Audit | The Social Shepherd
+description: A written teardown of your Google Ads account — wasted spend, tracking errors and the fastest three fixes. No call required. Delivered within two business days.
+nav: 
+priority: 0.85
+-->
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     SECONDARY CONVERSION PAGE — THE LEAD MAGNET
+     PURPOSE: capture the large share of visitors who want help but are not
+     willing to talk to a salesperson yet.
+     CRO: A booking form and an audit form compete for the same visitor, so the
+     audit is deliberately framed as the *lower* rung: no call, no obligation,
+     asynchronous. It converts cold traffic that the booking page would lose,
+     and the audit itself manufactures the buying trigger — nothing makes an
+     owner want to talk to us faster than a number showing what they are wasting.
+     ══════════════════════════════════════════════════════════════════════════ -->
+
+<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span>Free audit</nav></div>
+
+<section class="sec" style="padding-top:36px">
+  <div class="wrap" style="display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:start" id="auditGrid">
+    <div>
+      <p class="eyebrow">Free account audit</p>
+      <h1 style="font-size:clamp(2.1rem,1.4rem + 2.4vw,3.1rem);margin-bottom:18px">Find out what your account is <em style="color:var(--green)">quietly wasting</em>.</h1>
+      <p class="lead">A senior strategist goes through your Google Ads account and sends back a written teardown. No call required, no obligation, and we do not add you to a sales sequence.</p>
+
+      <h3 style="margin:34px 0 16px">What you get back</h3>
+      <div class="grid" style="gap:14px">
+        <div class="card" style="padding:20px"><h4>An account health score with the reasoning</h4><p class="small" style="margin:6px 0 0">Scored against 40+ checks, with the specific settings behind each deduction — not a number with no working shown.</p></div>
+        <div class="card" style="padding:20px"><h4>Your estimated monthly waste, in dollars</h4><p class="small" style="margin:6px 0 0">Pulled from your search terms report, geo settings and conversion configuration. Usually the number that starts the conversation.</p></div>
+        <div class="card" style="padding:20px"><h4>The three fixes with the highest payback</h4><p class="small" style="margin:6px 0 0">Ranked by impact, written so your current agency or in-house person can implement them without us.</p></div>
+        <div class="card" style="padding:20px"><h4>A competitor snapshot</h4><p class="small" style="margin:6px 0 0">Who else is bidding in your area, what they are saying, and where the gaps are.</p></div>
+      </div>
+
+      <div class="callout" style="margin-top:30px">
+        <p class="small" style="margin-bottom:0"><strong>Why we give this away.</strong> Because it is the most persuasive sales asset we have, and because roughly one in four people who receive it fix things themselves and never speak to us. That is a fine outcome. The other three know exactly what we can do before we ever get on a call.</p>
+      </div>
+
+      <p class="small muted" style="margin-top:24px">Prefer to talk it through live? <a href="/book/" style="color:var(--green);font-weight:600">Book the 20-minute growth call instead →</a></p>
+    </div>
+
+    <!-- The audit form is intentionally shorter than the booking form. Lower
+         commitment offer, lower friction ask — asking eleven questions for a
+         free PDF is the fastest way to kill a lead magnet. -->
+    <div>
+      <form class="form" data-validate name="free-audit" method="POST"
+            data-netlify="true" netlify-honeypot="company-website" action="/thank-you/">
+        <input type="hidden" name="form-name" value="free-audit">
+        <p class="hp"><label>Do not fill this in: <input name="company-website" tabindex="-1" autocomplete="off"></label></p>
+
+        <h3 style="margin-bottom:6px">Request your audit</h3>
+        <p class="small muted" style="margin-bottom:22px">Four fields. Delivered within two business days.</p>
+
+        <div class="field">
+          <label for="a-website">Your website</label>
+          <input id="a-website" name="website" type="text" required placeholder="yourbusiness.ca">
+          <p class="err">We need this to run the audit.</p>
+        </div>
+        <div class="field">
+          <label for="a-industry">Industry</label>
+          <select id="a-industry" name="industry" required>
+            <option value="">Choose one…</option>
+            <option>Home services / trades</option>
+            <option>Dental / orthodontics</option>
+            <option>Medical clinic / med spa</option>
+            <option>Law firm</option>
+            <option>Other local service business</option>
+          </select>
+          <p class="err">Please choose an option.</p>
+        </div>
+        <div class="field">
+          <label for="a-spend">Monthly ad spend</label>
+          <select id="a-spend" name="monthly_ad_spend" required>
+            <option value="">Choose one…</option>
+            <option>Under $3,000</option>
+            <option>$3,000 – $8,000</option>
+            <option>$8,000 – $20,000</option>
+            <option>$20,000 – $50,000</option>
+            <option>$50,000+</option>
+          </select>
+          <p class="err">Please choose a range.</p>
+        </div>
+        <div class="field field--row">
+          <div>
+            <label for="a-name">Name</label>
+            <input id="a-name" name="name" type="text" required autocomplete="name">
+            <p class="err">Please add your name.</p>
+          </div>
+          <div>
+            <label for="a-email">Email</label>
+            <input id="a-email" name="email" type="email" required autocomplete="email">
+            <p class="err">Please add a valid email.</p>
+          </div>
+        </div>
+        <button type="submit" class="btn btn--accent btn--lg btn--block" data-sending="Sending…">Send my free audit</button>
+        <p class="form__legal">We will ask for read-only access to your ad account by email. No credit card, no call required, and you can decline access and still get the competitor snapshot.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>@media (max-width:900px){ #auditGrid{grid-template-columns:1fr !important;gap:36px} }</style>

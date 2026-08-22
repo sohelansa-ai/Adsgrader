@@ -1,0 +1,184 @@
+<!--meta
+title: Book a Free 20-Minute Growth Call | The Social Shepherd
+description: Twenty minutes, screen shared, no pitch deck. We find the three biggest leaks in your ad account and send you the findings in writing — whether or not you hire us.
+nav: 
+priority: 0.9
+bodyclass: page-convert
+-->
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     PRIMARY CONVERSION PAGE
+     Every CTA on the site points here, so this page is built to one job: get
+     the form submitted. Design choices differ from the rest of the site on
+     purpose — no distractions, no cross-links out, and the form visible on
+     first paint on mobile as well as desktop.
+     ══════════════════════════════════════════════════════════════════════════ -->
+
+<section class="sec" style="padding-top:44px">
+  <div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start" id="bookGrid">
+
+    <!-- LEFT COLUMN — VALUE RESTATEMENT
+         PURPOSE: sustain motivation while the visitor fills in fields.
+         CRO: A form with nothing beside it feels like a cost. Beside it we
+         answer, in order: what happens on the call, what I get, what it costs
+         me, and why I should believe you. Agenda-style bullets convert better
+         than adjectives because they set a concrete expectation. -->
+    <div>
+      <p class="eyebrow">Free growth call</p>
+      <h1 style="font-size:clamp(2.1rem,1.4rem + 2.4vw,3.1rem);margin-bottom:18px">Twenty minutes. Three leaks. <em style="color:var(--green)">In writing.</em></h1>
+      <p class="lead">We share a screen, open your ad account, and look at the same four things we look at in every audit. You leave with the three biggest problems we found and what they are costing you per month — emailed to you afterward, whether or not you become a client.</p>
+
+      <h3 style="margin:34px 0 14px">What we'll cover</h3>
+      <ul style="list-style:none;padding:0;margin:0 0 30px">
+        <li style="position:relative;padding-left:30px;margin-bottom:12px"><span style="position:absolute;left:0;color:var(--green);font-weight:700">01</span> Your search terms report — where the budget is actually going</li>
+        <li style="position:relative;padding-left:30px;margin-bottom:12px"><span style="position:absolute;left:0;color:var(--green);font-weight:700">02</span> What you are counting as a conversion, and whether it is real</li>
+        <li style="position:relative;padding-left:30px;margin-bottom:12px"><span style="position:absolute;left:0;color:var(--green);font-weight:700">03</span> Your landing page and follow-up speed against your competitors'</li>
+        <li style="position:relative;padding-left:30px;margin-bottom:12px"><span style="position:absolute;left:0;color:var(--green);font-weight:700">04</span> A realistic cost per booked job for your market and budget</li>
+      </ul>
+
+      <div class="callout">
+        <p class="small" style="margin-bottom:0"><strong>What this is not:</strong> a discovery call to qualify you for a second call. There is no slide deck, no "let me bring in my director", and no proposal unless you ask for one. Roughly a third of these calls end with us telling someone not to hire an agency yet.</p>
+      </div>
+
+      <div class="trust" style="justify-content:flex-start;padding-top:26px">
+        <span class="trust__item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg> No obligation</span>
+        <span class="trust__item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg> Findings sent in writing</span>
+        <span class="trust__item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg> Reply within 2 business hours</span>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN — THE FORM
+         PURPOSE: capture a qualified lead with the least possible friction.
+         CRO: Three short steps rather than one long column. Step 1 asks only
+         easy, non-committal questions so the visitor starts moving; contact
+         details come last, after they have already invested effort (the
+         sunk-cost / commitment-consistency effect). The progress bar tells them
+         the end is near, which is what stops mid-form abandonment.
+         The budget question is deliberate: it qualifies without a sales call
+         and lets us route small budgets to the self-serve option instead. -->
+    <div>
+      <form class="form" data-validate data-steps name="growth-call" method="POST"
+            data-netlify="true" netlify-honeypot="company-website" action="/thank-you/">
+        <input type="hidden" name="form-name" value="growth-call">
+        <p class="hp"><label>Do not fill this in: <input name="company-website" tabindex="-1" autocomplete="off"></label></p>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px">
+          <span class="small muted" data-progress-label>Step 1 of 3</span>
+          <span class="small muted">Takes about 60 seconds</span>
+        </div>
+        <div style="height:4px;background:var(--cream-2);border-radius:99px;margin-bottom:24px;overflow:hidden">
+          <div data-progress style="height:100%;width:33%;background:var(--green);border-radius:99px;transition:width .3s"></div>
+        </div>
+
+        <!-- Step 1 — cheap, non-threatening questions -->
+        <div data-step>
+          <div class="field">
+            <label for="industry">What kind of business do you run?</label>
+            <select id="industry" name="industry" required>
+              <option value="">Choose one…</option>
+              <option>Home services / trades</option>
+              <option>Dental / orthodontics</option>
+              <option>Medical clinic / med spa</option>
+              <option>Law firm</option>
+              <option>Other local service business</option>
+            </select>
+            <p class="err">Please choose an option.</p>
+          </div>
+          <div class="field">
+            <label for="city">Which city or region do you serve?</label>
+            <input id="city" name="city" type="text" required placeholder="e.g. Mississauga and the west GTA">
+            <p class="err">Please tell us your service area.</p>
+          </div>
+          <div class="field">
+            <label for="spend">Roughly what are you spending on ads each month?</label>
+            <select id="spend" name="monthly_ad_spend" required>
+              <option value="">Choose one…</option>
+              <option>Nothing yet</option>
+              <option>Under $3,000</option>
+              <option>$3,000 – $8,000</option>
+              <option>$8,000 – $20,000</option>
+              <option>$20,000 – $50,000</option>
+              <option>$50,000+</option>
+            </select>
+            <p class="err">Please choose a range.</p>
+          </div>
+          <button type="button" class="btn btn--primary btn--block" data-next>Continue →</button>
+        </div>
+
+        <!-- Step 2 — the qualifying detail that makes the call useful -->
+        <div data-step hidden>
+          <div class="field">
+            <label for="goal">What would make the next 90 days a win? <span class="hint">(be specific)</span></label>
+            <textarea id="goal" name="goal" required placeholder="e.g. 20 more booked installs a month, or the same job volume at a lower cost per job"></textarea>
+            <p class="err">A sentence is plenty — it makes the call far more useful.</p>
+          </div>
+          <div class="field">
+            <label for="blocker">What have you already tried?</label>
+            <textarea id="blocker" name="blocker" placeholder="Optional. Previous agencies, in-house attempts, what worked and what didn't."></textarea>
+          </div>
+          <div class="field">
+            <label for="website">Your website</label>
+            <input id="website" name="website" type="text" required placeholder="yourbusiness.ca">
+            <p class="err">We look at this before the call, so we need it.</p>
+          </div>
+          <div style="display:flex;gap:10px">
+            <button type="button" class="btn btn--ghost" data-prev>← Back</button>
+            <button type="button" class="btn btn--primary" style="flex:1" data-next>Continue →</button>
+          </div>
+        </div>
+
+        <!-- Step 3 — contact details last, when commitment is highest -->
+        <div data-step hidden>
+          <div class="field field--row">
+            <div>
+              <label for="name">Your name</label>
+              <input id="name" name="name" type="text" required autocomplete="name">
+              <p class="err">Please add your name.</p>
+            </div>
+            <div>
+              <label for="phone">Phone</label>
+              <input id="phone" name="phone" type="tel" required autocomplete="tel" placeholder="(647) 555-0123">
+              <p class="err">We call to confirm the time.</p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@yourbusiness.ca">
+            <p class="err">Please add a valid email — the findings go here.</p>
+          </div>
+          <div class="field">
+            <label for="when">Best time to reach you</label>
+            <select id="when" name="best_time" required>
+              <option value="">Choose one…</option>
+              <option>Weekday mornings</option>
+              <option>Weekday afternoons</option>
+              <option>Weekday evenings</option>
+              <option>Weekends</option>
+            </select>
+            <p class="err">Please choose a window.</p>
+          </div>
+          <div style="display:flex;gap:10px">
+            <button type="button" class="btn btn--ghost" data-prev>← Back</button>
+            <button type="submit" class="btn btn--accent btn--lg" style="flex:1" data-sending="Sending…">Book my growth call</button>
+          </div>
+          <p class="form__legal">We reply within 2 business hours with times. No newsletter, no sales sequence — we email you about your call and that is it.</p>
+        </div>
+      </form>
+
+      <!-- LOW-COMMITMENT ESCAPE HATCH
+           CRO: some visitors will not book a call today under any circumstance.
+           Rather than lose them, we offer the free audit and the phone number —
+           capturing intent at two lower rungs of the commitment ladder. -->
+      <p class="center small muted" style="margin-top:22px">
+        Not ready to talk? <a href="/free-audit/" style="color:var(--green);font-weight:600">Get the free written audit instead</a><br>
+        or call us directly on <a href="tel:{{site.phone_href}}" style="color:var(--green);font-weight:600">{{site.phone_display}}</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+/* This page hides the sitewide CTA band and narrows distractions on purpose:
+   once someone is on the conversion page, every extra link is a leak. */
+@media (max-width:900px){ #bookGrid{grid-template-columns:1fr !important;gap:36px} }
+</style>

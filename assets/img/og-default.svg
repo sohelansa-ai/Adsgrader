@@ -1,0 +1,17 @@
+<!-- MASTER FILE for the social sharing card.
+     Export this to /assets/img/og-default.png at 1200x630 before launch —
+     Facebook, LinkedIn and X do not render SVG previews reliably. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="Georgia, 'Times New Roman', serif">
+  <rect width="1200" height="630" fill="#0E1B14"/>
+  <circle cx="1080" cy="80" r="300" fill="#12503A" opacity="0.35"/>
+  <g transform="translate(80,72)">
+    <rect width="64" height="64" rx="16" fill="#12503A"/>
+    <path d="M32 15.2c-5.8 0-9.9 4-9.9 9.4 0 4.2 2.4 6.7 5.8 9 3.8 2.6 5.3 3.8 5.3 5.9 0 1.9-1.6 3.2-4 3.2-2.7 0-4.5-1.6-4.8-4.2h-6.2c.3 5.8 4.5 9.4 10.9 9.4 6.4 0 10.6-3.7 10.6-9.1 0-4.3-2.6-6.9-6.4-9.4-3.7-2.4-4.8-3.5-4.8-5.4 0-1.8 1.4-3 3.7-3 2.4 0 3.8 1.4 4.2 3.7h6.1c-.4-5.5-4.4-9.5-10.5-9.5Z" fill="#F5C15C"/>
+    <text x="84" y="43" font-size="30" fill="#FFFFFF" letter-spacing="0.5">The Social <tspan font-style="italic" fill="#F5C15C">Shepherd</tspan></text>
+  </g>
+  <text x="80" y="300" font-size="72" fill="#FFFFFF">Your ads should produce</text>
+  <text x="80" y="384" font-size="72" font-style="italic" fill="#F5C15C">booked jobs.</text>
+  <text x="80" y="450" font-size="30" fill="#9FB4A7" font-family="Helvetica, Arial, sans-serif">Not impressions.</text>
+  <rect x="80" y="520" width="1040" height="1" fill="#2A4A38"/>
+  <text x="80" y="572" font-size="24" fill="#9FB4A7" font-family="Helvetica, Arial, sans-serif">Google Ads · Meta · Local SEO · Landing pages — for Canadian service businesses</text>
+</svg>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{canonical}}">
+{{noindex}}
+
+<!-- Open Graph / social sharing -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{site.name}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:image" content="{{site.domain}}{{og_image}}">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="theme-color" content="#0E1B14">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+<script>document.documentElement.className+=" js";</script>
+<link rel="stylesheet" href="/assets/css/site.css">
+
+<!-- Organisation + LocalBusiness markup: helps Google build the knowledge panel
+     and qualifies the site for rich results on brand searches. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "@id": "{{site.domain}}/#organization",
+  "name": "{{site.name}}",
+  "url": "{{site.domain}}",
+  "email": "{{site.email}}",
+  "telephone": "{{site.phone_href}}",
+  "foundingDate": "{{site.founded}}",
+  "priceRange": "$$",
+  "areaServed": "Canada",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "{{site.address_locality}}",
+    "addressRegion": "{{site.address_region}}",
+    "addressCountry": "{{site.address_country}}"
+  },
+  "sameAs": []
+}
+</script>
+{{schema}}
+</head>
+<body class="{{bodyclass}}">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- UTILITY BAR
+     PURPOSE: puts a phone number and the single strongest differentiator above
+     the fold on every page. CRO: buyers in this category often want to talk to a
+     human immediately; forcing them to hunt for a number loses the impatient
+     high-intent lead. -->
+<div class="utilbar">
+  <div class="wrap utilbar__in">
+    <span class="utilbar__msg">Canadian-owned · You keep ownership of every ad account we touch</span>
+    <a class="utilbar__phone" href="tel:{{site.phone_href}}" data-track="phone-utility">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+      {{site.phone_display}}
+    </a>
+  </div>
+</div>
+
+<!-- HEADER / PRIMARY NAV
+     PURPOSE: orientation + persistent conversion path. CRO: exactly one primary
+     button (Book a Call) and one lower-commitment option (Free Audit) so the
+     visitor never has to decide between five equal-weight actions. -->
+<header class="nav" id="siteNav">
+  <div class="wrap nav__in">
+    <a class="brand" href="/" aria-label="{{site.name}} home">
+      {% partial logo %}
+      <span class="brand__text">The Social <em>Shepherd</em></span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      {{nav}}
+    </nav>
+
+    <div class="nav__cta">
+      <a class="btn btn--ghost btn--sm" href="{{site.audit_url}}" data-track="audit-nav">Free audit</a>
+      <a class="btn btn--primary btn--sm" href="{{site.booking_url}}" data-track="book-nav">Book a call</a>
+    </div>
+
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" hidden>
+  <nav class="drawer__nav" aria-label="Mobile">
+    {{mobile_nav}}
+    <a class="drawer__link" href="/contact/">Contact</a>
+    <div class="drawer__cta">
+      <a class="btn btn--primary btn--block" href="{{site.booking_url}}">Book a call</a>
+      <a class="btn btn--ghost btn--block" href="{{site.audit_url}}">Get a free audit</a>
+      <a class="drawer__phone" href="tel:{{site.phone_href}}">{{site.phone_display}}</a>
+    </div>
+  </nav>
+</div>
+
+<main id="main">
+{{body}}
+</main>
+
+{% partial footer %}
+
+<!-- STICKY MOBILE CTA
+     PURPOSE: on phones the header scrolls away and thumbs live at the bottom of
+     the screen. CRO: keeps call + book one tap away through long scrolls, which
+     is where most mobile agency traffic converts. -->
+<div class="mobilebar">
+  <a class="mobilebar__call" href="tel:{{site.phone_href}}" data-track="phone-sticky">Call now</a>
+  <a class="mobilebar__book" href="{{site.booking_url}}" data-track="book-sticky">Book a call</a>
+</div>
+
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

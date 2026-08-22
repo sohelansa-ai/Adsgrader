@@ -1,0 +1,56 @@
+# Netlify configuration for the marketing site.
+# The site is pre-built static HTML committed to the repo, so there is no build
+# command — Netlify just publishes the root directory.
+
+[build]
+  publish = "."
+  command = "python3 build.py"
+
+# Pretty URLs: /services/google-ads serves services/google-ads/index.html
+[build.processing]
+  skip_processing = false
+
+# Security and caching headers.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Legacy / likely-mistyped paths → the pages people actually wanted.
+[[redirects]]
+  from = "/google-ads"
+  to = "/services/google-ads/"
+  status = 301
+
+[[redirects]]
+  from = "/seo"
+  to = "/services/local-seo/"
+  status = 301
+
+[[redirects]]
+  from = "/contact-us"
+  to = "/contact/"
+  status = 301
+
+[[redirects]]
+  from = "/book-a-call"
+  to = "/book/"
+  status = 301
+
+[[redirects]]
+  from = "/audit"
+  to = "/free-audit/"
+  status = 301
