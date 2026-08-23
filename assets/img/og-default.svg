@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#0E3B2C"/>
+  <circle cx="1000" cy="120" r="320" fill="#16513C"/>
+  <g transform="translate(80,80)">
+    <rect width="64" height="64" rx="16" fill="#FBF8F2"/>
+    <path d="M22 48V28a9 9 0 0 1 18 0v2.5" fill="none" stroke="#0E3B2C" stroke-width="4.5" stroke-linecap="round"/>
+    <circle cx="40" cy="36" r="5" fill="#E0A42F"/>
+  </g>
+  <text x="80" y="300" font-family="Georgia,serif" font-size="76" fill="#FBF8F2">The Social Shepherd</text>
+  <text x="80" y="380" font-family="Helvetica,Arial,sans-serif" font-size="34" fill="#E0A42F">Marketing that earns its keep.</text>
+  <text x="80" y="440" font-family="Helvetica,Arial,sans-serif" font-size="26" fill="rgba(251,248,242,0.65)">Google Ads · Meta Ads · SEO · Websites · Content</text>
+  <rect x="80" y="520" width="1040" height="1" fill="rgba(251,248,242,0.2)"/>
+  <text x="80" y="566" font-family="Helvetica,Arial,sans-serif" font-size="24" fill="rgba(251,248,242,0.55)">thesocialshepherd.ca</text>
+</svg>

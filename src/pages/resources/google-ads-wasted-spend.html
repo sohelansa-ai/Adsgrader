@@ -1,0 +1,68 @@
+<!--
+title: Where Google Ads Budget Actually Leaks
+desc: The seven failure points we find in nearly every ad account audit, ranked by how much money they cost — and how to check each one yourself.
+slug: resources/google-ads-wasted-spend
+nav: resources
+priority: 0.7
+-->
+<section class="wrap"><p class="breadcrumb"><a href="/">Home</a> / <a href="/resources/">Resources</a> / Ad waste</p></section>
+
+<section class="section section--tight">
+  <div class="wrap wrap-narrow">
+    <span class="pill">Paid media</span>
+    <h1 class="mt-3">Where the money actually leaks</h1>
+    <p class="post-meta mt-3"><span>Roughly 9 minutes</span> <span>·</span> <span>For anyone spending $2k+/month</span></p>
+    <p class="lede mt-4">We've audited a lot of accounts. The same seven problems account for most of the waste, they appear in a predictable order of severity, and every one of them is checkable in an afternoon without any special tooling.</p>
+  </div>
+</section>
+
+<section class="section--tight">
+  <div class="wrap wrap-narrow prose">
+    <h2>1. The conversion action is measuring the wrong thing</h2>
+    <p>This is the big one, and it's first for a reason: everything downstream inherits the error. Smart Bidding optimises toward whatever you've told it to count. Tell it to count any phone call over fifteen seconds, and it will get very good at generating calls that last sixteen seconds.</p>
+    <p>The failure modes we see most:</p>
+    <ul>
+      <li><strong>Soft actions counted as conversions.</strong> Page views, PDF downloads, "contact page visited". Each one dilutes the signal.</li>
+      <li><strong>Double counting.</strong> A form fill counted by both the thank-you page and the form submit event, so the account appears twice as effective as it is.</li>
+      <li><strong>No value attached.</strong> A $200 service call and a $12,000 installation both count as "1". The algorithm optimises toward whichever is easier to produce, which is always the cheap one.</li>
+      <li><strong>Nothing imported back from the CRM.</strong> The platform never learns which leads became customers, so it keeps finding more of whoever fills in forms.</li>
+    </ul>
+    <blockquote>How to check: open your conversion actions, sort by "conversions", and ask of each one — would I pay money for this event on its own? If not, it shouldn't be a primary conversion.</blockquote>
+
+    <h2>2. Performance Max is eating your brand traffic</h2>
+    <p>By default, Performance Max will happily serve against searches for your own company name — traffic you would have received for free, or for pennies, in a brand campaign. It then reports those conversions as its own, which makes it look like the best-performing campaign in the account.</p>
+    <p>The fix is brand exclusions plus a separate brand search campaign so you can see the two populations independently. Expect PMax's reported performance to fall afterwards. That fall is the measurement getting more honest, not performance getting worse.</p>
+
+    <h2>3. Nobody has read the search terms report in months</h2>
+    <p>Broad match and automated campaign types expand into new queries constantly. Without weekly negative keyword work, spend drifts toward job seekers ("[your trade] jobs"), DIY researchers ("how to fix ... yourself"), free-intent queries ("free"), and services you stopped offering.</p>
+    <p>It's the least glamorous work in the account and reliably one of the highest-return. Fifteen minutes a week is enough for most accounts.</p>
+
+    <h2>4. Everything lands on the homepage</h2>
+    <p>An ad makes a specific promise. A homepage answers a general question. The gap between them is where visitors decide the site isn't quite what they were after and hit back.</p>
+    <p>Message-matched landing pages — one per major service or offer, repeating the ad's exact language in the headline — routinely convert two to three times better on identical traffic. It is usually cheaper to build the page than to buy the extra clicks that would produce the same number of leads.</p>
+
+    <h2>5. Leads sit in an inbox</h2>
+    <p>Speed-to-lead is the cheapest improvement available to most businesses and it isn't in the ad account at all. Inbound intent decays quickly: a prospect who filled in a form has almost certainly filled in two or three others, and the first credible response tends to win the job.</p>
+    <p>Automated acknowledgement within five minutes, missed-call text-back, and a real human follow-up the same day will outperform almost any bid strategy change you could make in the same week.</p>
+
+    <h2>6. Geography and schedule are on defaults</h2>
+    <p>Two settings quietly waste money in service-area businesses. Location targeting defaults to "presence or interest", which serves ads to people merely researching your city from elsewhere. And ads often run at 3am for businesses whose phones are unanswered until 8am, buying clicks that had no chance of converting.</p>
+    <p>Neither is difficult to fix. Both take under ten minutes.</p>
+
+    <h2>7. There's no target CPA — only a feeling</h2>
+    <p>Without a ceiling derived from your actual margin and close rate, "expensive" is a mood rather than a threshold. The arithmetic is simpler than people expect:</p>
+    <p><strong>Target cost per lead = (average job value × gross margin × lead-to-sale close rate) ÷ desired return multiple.</strong></p>
+    <p>A $4,000 average job at 45% margin, closing 25% of leads, at a 4× return target, gives you a ceiling of $112.50 per lead. If you're currently paying $60 you have room to bid harder and take share. If you're paying $180 you have a problem no bid adjustment will fix.</p>
+
+    <hr class="rule">
+
+    <h2>The order matters</h2>
+    <p>Fix them in this sequence: measurement first (1, 7), then leakage (2, 3, 6), then conversion (4, 5). Working on bids before the conversion signal is trustworthy means optimising confidently in the wrong direction — and it's the single most common thing we're hired to undo.</p>
+
+    <div class="card mt-4" style="background:var(--paper-2);">
+      <h3>Want this applied to your account?</h3>
+      <p class="mt-2">The scorecard walks through all seven in four minutes and gives you a score plus the top issues immediately. Free, and no account access required.</p>
+      <a class="btn btn--primary mt-3" href="/free-audit/">Score my account</a>
+    </div>
+  </div>
+</section>
