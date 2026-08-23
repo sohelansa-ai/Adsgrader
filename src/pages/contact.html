@@ -1,0 +1,117 @@
+<!--
+title: Book a Call
+desc: Twenty minutes with a senior strategist. No deck, no pressure — a straight answer on whether we can help and what it would take.
+slug: contact
+nav: contact
+priority: 0.9
+-->
+
+<!-- ============================================================
+  CONVERSION PAGE — the single job is to remove every remaining
+  reason not to book. Three levers: say exactly what happens on the
+  call, keep the form short, and make the alternative (email) visible
+  for people who aren't ready to talk.
+============================================================ -->
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="split split--wide-left">
+      <div>
+        <p class="eyebrow">Book a call</p>
+        <h1>Twenty minutes. No deck.</h1>
+        <p class="lede mt-3">You'll speak with a senior strategist, not a salesperson reading a qualification script. By the end of it you'll have a straight answer on whether we can help, roughly what it would cost, and what we'd do first.</p>
+
+        <div class="card mt-4" style="background:var(--paper-2);">
+          <h4>What happens on the call</h4>
+          <div class="steps mt-3">
+            <div class="step"><h3 style="font-size:1.02rem;">You talk for ten minutes</h3><p>What you sell, what a customer is worth, what you've already tried and what went wrong.</p></div>
+            <div class="step"><h3 style="font-size:1.02rem;">We react honestly</h3><p>Including "you don't need an agency" or "your offer is the problem, not your ads", if that's what we think.</p></div>
+            <div class="step"><h3 style="font-size:1.02rem;">You get a number and a first move</h3><p>An approximate fee and the one thing we'd do in week one. Then you decide, in your own time.</p></div>
+          </div>
+        </div>
+
+        <hr class="rule">
+        <h3>Rather not book a call?</h3>
+        <p class="mt-3">Email <a href="mailto:info@thesocialshepherd.ca">info@thesocialshepherd.ca</a> and a person will reply within one business day. Or take the <a href="/free-audit/">free scorecard</a> and get a written teardown without speaking to anybody.</p>
+      </div>
+
+      <div>
+        <div class="card" style="padding:clamp(1.5rem,3.5vw,2.25rem);">
+          <h2 style="font-size:1.5rem;">Tell us where you're at</h2>
+          <p class="small mt-2">Five fields. We'll come back with times that suit you.</p>
+
+          <!-- Netlify Forms: no backend needed. The honeypot field defeats
+               most bot submissions without a captcha, which would cost real
+               conversions. -->
+          <form class="form mt-3" name="enquiry" method="POST" data-netlify="true" netlify-honeypot="company-website" action="/thank-you/" data-attribution>
+            <input type="hidden" name="form-name" value="enquiry">
+            <p class="hp"><label>Leave this empty <input name="company-website" tabindex="-1" autocomplete="off"></label></p>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="name">Name</label>
+                <input id="name" name="name" required autocomplete="name">
+              </div>
+              <div class="field">
+                <label for="email">Work email</label>
+                <input id="email" type="email" name="email" required autocomplete="email">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="website">Website</label>
+              <input id="website" name="website" placeholder="yourbusiness.ca" required>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="type">What kind of business?</label>
+                <select id="type" name="business_type">
+                  <option>Local service business</option>
+                  <option>E-commerce / DTC</option>
+                  <option>B2B or SaaS</option>
+                  <option>Something else</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="spend">Monthly ad spend</label>
+                <select id="spend" name="spend">
+                  <option>Not running ads yet</option>
+                  <option>Under $2,000</option>
+                  <option>$2,000 – $5,000</option>
+                  <option>$5,000 – $15,000</option>
+                  <option>$15,000 – $50,000</option>
+                  <option>$50,000+</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="message">What's the problem? <span class="hint">A sentence is fine</span></label>
+              <textarea id="message" name="message" placeholder="e.g. Spending $6k/month on Google, leads are up but bookings aren't."></textarea>
+            </div>
+
+            <button class="btn btn--primary btn--lg btn--block" type="submit">Request a time</button>
+            <p class="form-note">We reply within one business day. We won't add you to a list, and we won't call you repeatedly — see our <a href="/privacy/">privacy policy</a>.</p>
+          </form>
+        </div>
+
+        <div class="grid grid-2 mt-3">
+          <div class="card" style="padding:1.15rem;"><h4>Response time</h4><p class="small mt-2">One business day, every time. Usually the same afternoon.</p></div>
+          <div class="card" style="padding:1.15rem;"><h4>Where we work</h4><p class="small mt-2">Remote across Canada and the US. Calls in your time zone.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--band">
+  <div class="wrap wrap-narrow">
+    <div class="section-head"><p class="eyebrow">Before the call</p><h2>Things worth knowing.</h2></div>
+    <div class="faq">
+      <details><summary>Will you try to sell me on the call?</summary><div class="faq-body"><p>We'll tell you what we'd do and what it costs if you ask. We won't run a discovery-to-close sequence at you, and there's no "this price is only good today". If it's a fit, it'll still be a fit next week.</p></div></details>
+      <details><summary>Do I need to prepare anything?</summary><div class="faq-body"><p>Two numbers help enormously: what you currently spend per month, and what a customer is worth to you. Approximate is fine. Everything else we can find ourselves.</p></div></details>
+      <details><summary>Can I bring my business partner or in-house marketer?</summary><div class="faq-body"><p>Please do. It's a better conversation with the person who'll actually implement things in the room, and it saves a round of telephone.</p></div></details>
+      <details><summary>What if we're not ready to hire anyone yet?</summary><div class="faq-body"><p>Book anyway if you'd find the conversation useful. Plenty of people talk to us months before they're ready, and a few never hire us and send referrals instead. That's a perfectly good outcome.</p></div></details>
+    </div>
+  </div>
+</section>

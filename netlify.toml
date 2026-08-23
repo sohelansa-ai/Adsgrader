@@ -1,0 +1,39 @@
+# The site deploys as plain static files from public/.
+# public/ is committed, so no build command is required. If you edit anything
+# in src/ or assets/, run `python3 build.py` and commit the result.
+
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+
+# Legacy / likely-typed URLs
+[[redirects]]
+  from = "/audit"
+  to = "/free-audit/"
+  status = 301
+[[redirects]]
+  from = "/book"
+  to = "/contact/"
+  status = 301
+[[redirects]]
+  from = "/blog/*"
+  to = "/resources/:splat"
+  status = 301
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
